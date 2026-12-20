@@ -10,8 +10,8 @@
   "name":"obj_friend",
   "overriddenProperties":[],
   "parent":{
-    "name":"Enemies",
-    "path":"folders/Objects/Characters/Enemies.yy",
+    "name":"Friend",
+    "path":"folders/Objects/Characters/Enemies/Friend.yy",
   },
   "parentObjectId":null,
   "persistent":false,

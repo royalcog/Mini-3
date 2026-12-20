@@ -121,7 +121,9 @@ function scr_game_text(_text_id)
 			scr_text("* I don't know, this whole situation seems", "undyne", 3);
 				scr_text_interrupt();
 			scr_text("* Fishy, perchance?", "friend");
-			// TODO: Asgore and Undyne both surprised
+				scr_set_var_on_page_delayed(obj_bunker_friend, "alpha_target", 1, 0);   // Friend fades into view
+				scr_set_var_on_page_delayed(obj_asgore, "exc_t", 40, 20);              // both surprised
+				scr_set_var_on_page_delayed(obj_undyne, "exc_t", 40, 20);
 		break;
 		
 		case "self_6":

@@ -15,3 +15,6 @@ light_offset_y = 54;
 light_strength = 0;
 light_target   = 0;
 light_on       = false;
+
+// "!" over her head when surprised
+exc_t = 0;

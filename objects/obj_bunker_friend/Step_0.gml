@@ -1,0 +1,1 @@
+alpha = (alpha < alpha_target) ? min(alpha + fade_speed, alpha_target) : max(alpha - fade_speed, alpha_target);

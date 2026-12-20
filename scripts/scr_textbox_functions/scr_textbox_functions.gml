@@ -1481,7 +1481,7 @@ function scr_text(_text, _character = noone, _index = noone, _mode = noone, _fre
 			
 			case "undyne":
 				global.speaker_sprite[global.page_number] = spr_undyne_dialogue;
-				scr_text_color_default(make_colour_rgb(80, 150, 255));
+				scr_text_color_default(make_colour_rgb(1, 232, 220));
 				snd[global.page_number] = snd_undyne;
 			break;
 			
