@@ -31,100 +31,102 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_3":
-			// TODO: metal bar sfx before this opens, Asgore surprised
 			scr_text("* H-Hello?", "asgore");
+				scr_snd_on_page(snd_locker, 1);   // PLACEHOLDER metal bar clang
+				scr_set_var_on_page_delayed(obj_asgore, "sprite_index", spr_asgore_armor_walk_right, 0);   // PLACEHOLDER surprised: head snaps up
 			scr_text("* Is someone there?", "asgore");
-			scr_text("* ...Asgore?", "undyne");
+			scr_text("* ...Asgore?", "undyne", 4);
 			scr_text("* Undyne, is that you!?", "asgore");
-			scr_text("* Yeah, it's me.", "undyne");
+			scr_text("* Yeah, it's me.", "undyne", 1);
+				scr_set_var_on_page_delayed(obj_undyne, "light_target", 1, 0);   // her light fades in
 			scr_text("* Where are we? Where did that... thing...", "asgore");
-			scr_text("* We're in the Bunker, Asgore.", "undyne");
-			scr_text("* Some PUNK kidnapped us and dragged us down here.", "undyne");
+			scr_text("* We're in the Bunker, Asgore.", "undyne", 3);
+			scr_text("* Some PUNK kidnapped us and dragged us down here.", "undyne", 2);
 			scr_text("* ...", "asgore");
 			scr_text("* So it was THEM that opened the fountain in my shop?", "asgore");
 			scr_text("* I swear, when I get my hands on them, I'll", "asgore");
 				scr_text_interrupt();
-			scr_text("* It's no use, Asgore.", "undyne");
-			scr_text("* I've been here for a few days now.|* Or at least I think so.", "undyne");
-			scr_text("* Kinda losing track of time down here.", "undyne");
+			scr_text("* It's no use, Asgore.", "undyne", 3);
+			scr_text("* I've been here for a few days now.|* Or at least I think so.", "undyne", 4);
+			scr_text("* Kinda losing track of time down here.", "undyne", 4);
 			scr_text("* When were you taken?", "asgore");
-			scr_text("* Toriel called me in.|* Someone slashed the tires on her car.", "undyne");
-			scr_text("* So I walked into the house to check it out, and then I just...", "undyne");
-			scr_text("* ...somehow ended up wherever THAT place was?", "undyne");
+			scr_text("* Toriel called me in.|* Someone slashed the tires on her car.", "undyne", 3);
+			scr_text("* So I walked into the house to check it out, and then I just...", "undyne", 3);
+			scr_text("* ...somehow ended up wherever THAT place was?", "undyne", 4);
 			scr_text("* Undyne... that was a Dark World.", "asgore");
 			scr_text("* The thing I kept telling you about.", "asgore");
-			scr_text("* ...oh.", "undyne");
-			scr_text("* Well, uh...", "undyne");
-			scr_text("* Guess you weren't really crazy after all, huh?", "undyne");
+			scr_text("* ...oh.", "undyne", 4);
+			scr_text("* Well, uh...", "undyne", 4);
+			scr_text("* Guess you weren't really crazy after all, huh?", "undyne", 1);
 			scr_text("* ...", "asgore");
-			scr_text("* Sorry, Asgore.", "undyne");
+			scr_text("* Sorry, Asgore.", "undyne", 4);
 			scr_text("* It's okay, Undyne, I just", "asgore");
 				scr_text_interrupt();
 		break;
 		
 		case "self_4":
 			scr_text("* Wait.", "asgore");
-			scr_text("* ...?", "undyne");
+			scr_text("* ...?", "undyne", 3);
 			scr_text("* Did you say there was a Dark Fountain in Tori's house?", "asgore");
-			scr_text("* ...yeah?", "undyne");
+			scr_text("* ...yeah?", "undyne", 3);
 			scr_text("* But how could that be...", "asgore");
 			scr_text("* I assume that thing wasn't... in her house...?", "asgore");
-			scr_text("* Didn't see it.", "undyne");
-			scr_text("* I did see Susie there, though, if that means anything.", "undyne");
+			scr_text("* Didn't see it.", "undyne", 3);
+			scr_text("* I did see Susie there, though, if that means anything.", "undyne", 1);
 			scr_text("* Well, it could only have been one of a few people, and...", "asgore");
 			scr_text("* As much as I believe it wasn't my family, I don't think Susie made it either.", "asgore");
 			scr_text("* She may not be the best influence on Kris, but she wouldn't go THAT far...", "asgore");
 			scr_text("* ...as far as I know.", "asgore");
-			scr_text("* Well, regardless.", "undyne");
-			scr_text("* Now that there's someone else here, I can finally work out an escape plan.", "undyne");
+			scr_text("* Well, regardless.", "undyne", 3);
+			scr_text("* Now that there's someone else here, I can finally work out an escape plan.", "undyne", 0);
 			scr_text("* Have they been at least... taking care of you?", "asgore");
-			scr_text("* I haven't actually seen who \"they\" are yet.", "undyne");
-			scr_text("* Meals just keep showing up in my cell with no one around.", "undyne");
+			scr_text("* I haven't actually seen who \"they\" are yet.", "undyne", 3);
+			scr_text("* Meals just keep showing up in my cell with no one around.", "undyne", 4);
 			scr_text("* ...are they at least good meals?", "asgore");
-			scr_text("* Asgore.", "undyne");
+			scr_text("* Asgore.", "undyne", 3);
 			scr_text("* I'm only asking!", "asgore");
-			scr_text("* ...it's mostly bread.", "undyne");
+			scr_text("* ...it's mostly bread.", "undyne", 4);
 			scr_text("* Oh dear.", "asgore");
-			scr_text("* Point is, SOMEONE's here.|* I just never catch them.", "undyne");
+			scr_text("* Point is, SOMEONE's here.|* I just never catch them.", "undyne", 2);
 		break;
 		
 		case "self_5":
 			scr_text("* This must be why Flowery was so against me doing my research.", "asgore");
-			scr_text("* Who's... Flowery?", "undyne");
+			scr_text("* Who's... Flowery?", "undyne", 3);
 			scr_text("* One of my... flowers.|* In my shop.", "asgore");
 			scr_text("* The one brave soul who really tested my patience...", "asgore");
 			scr_text("* And yet...", "asgore");
 			scr_text("* ...he never stopped caring for me.", "asgore");
 			scr_text("* I saw him badly wounded before I was taken back up into this world, but...", "asgore");
-			scr_text("* Wait, the kidnapper brought you through town too?", "undyne");
+			scr_text("* Wait, the kidnapper brought you through town too?", "undyne", 2);
 			scr_text("* ...", "asgore");
 			scr_text("* I guess so?", "asgore");
-			scr_text("* Did you get a look at their face???", "undyne");
+			scr_text("* Did you get a look at their face???", "undyne", 2);
 			scr_text("* I...", "asgore");
 			scr_text("* It all happened so fast, but...", "asgore");
 			scr_text("* Clearly it was someone strong enough to drag both you and me down here...", "asgore");
-			scr_text("* You ever met anyone with that much strength?", "undyne");
+			scr_text("* You ever met anyone with that much strength?", "undyne", 3);
 			scr_text("* They could be an out-of-towner, Undyne. It is a possibility.", "asgore");
-			scr_text("* Asgore, when's the last time someone from another town came to visit here?", "undyne");
+			scr_text("* Asgore, when's the last time someone from another town came to visit here?", "undyne", 1);
 			scr_text("* Well, Susie came with her family from somewhere else...", "asgore");
 			scr_text("* And I know Mr. Sans and his brother travelled to us as well...", "asgore");
-			scr_text("* Asgore, it wasn't someone we know.", "undyne");
-			scr_text("* I would've recognized their face.", "undyne");
+			scr_text("* Asgore, it wasn't someone we know.", "undyne", 3);
+			scr_text("* I would've recognized their face.", "undyne", 3);
 			scr_text("* What if it was... someone hurt? Damaged?", "asgore");
 			scr_text("* Someone hidden enough to blend in with the night?", "asgore");
-			scr_text("* ...", "undyne");
-			scr_text("* It's possible, but...", "undyne");
-			scr_text("* I don't know, this whole situation seems", "undyne");
+			scr_text("* ...", "undyne", 4);
+			scr_text("* It's possible, but...", "undyne", 4);
+			scr_text("* I don't know, this whole situation seems", "undyne", 3);
 				scr_text_interrupt();
 			scr_text("* Fishy, perchance?", "friend");
 			// TODO: Asgore and Undyne both surprised
 		break;
 		
 		case "self_6":
-			scr_text("* Who the HECK are you???", "undyne");
+			scr_text("* Who the HECK are you???", "undyne", 5);
 			scr_text("* No one truly important.|* To you, at least.", "friend");
 			scr_text("* But you can call me your friend.|* Everyone does!", "friend");
-			scr_text("* Were you the one that kidnapped us?", "undyne");
+			scr_text("* Were you the one that kidnapped us?", "undyne", 3);
 			scr_text("* Me? No no no, I do not partake in such levels of violence, friend.", "friend");
 			scr_text("* ...usually.", "friend");
 			scr_text("* But don't you just love it down here?", "friend");
@@ -134,8 +136,8 @@ function scr_game_text(_text_id)
 			scr_text("* Ah, but you're not seeing the bigger picture, Asgore!", "friend");
 			scr_text("* It's all just a matter of", "friend");
 				scr_text_interrupt();
-			scr_text("* Why were we taken here?", "undyne");
-			scr_text("* And, more importantly, why us two specifically?", "undyne");
+			scr_text("* Why were we taken here?", "undyne", 3);
+			scr_text("* And, more importantly, why us two specifically?", "undyne", 3);
 			scr_text("* Patience, Undyne, patience.", "friend");
 			scr_text("* I know how DETERMINED you are to escape from here.", "friend");
 			scr_text("* Don't think I can't hear all your little conversations, friend.", "friend");
@@ -144,14 +146,14 @@ function scr_game_text(_text_id)
 			scr_text("* That is not for you to know, Asgore. That is for you to discover over time.", "friend");
 			scr_text("* For now, just think of us as a group of friends trying to make the world a better place,", "friend");
 			scr_text("* through various acts of... \"generosity\".", "friend");
-			scr_text("* Generosity??? You kidnapped us!|* What the heck is your definition of generous?", "undyne");
+			scr_text("* Generosity??? You kidnapped us!|* What the heck is your definition of generous?", "undyne", 5);
 			scr_text("* ...", "friend");
 			scr_text("* As to not bore you with the details, just understand this.", "friend");
 			scr_text("* There are a few more friends we still need to collect.", "friend");
 			scr_text("* And when everyone's here, we can all finally", "friend");
 				scr_text_interrupt();
-			scr_text("* Finally WHAT?", "undyne");
-			scr_text("* In case you didn't know, punk, I'm a COP, so", "undyne");
+			scr_text("* Finally WHAT?", "undyne", 2);
+			scr_text("* In case you didn't know, punk, I'm a COP, so", "undyne", 0);
 				scr_text_interrupt();
 			// TODO: an unseen projectile hits Undyne from behind (before the next line)
 			scr_text("* Undyne!", "asgore");
@@ -169,60 +171,42 @@ function scr_game_text(_text_id)
 			scr_text("* Now, I will be taking my leave.", "friend");
 			scr_text("* Salutations, my friends!", "friend");
 			// TODO: Friend leaves
-			scr_text("* HEY! COME BACK HERE, PUNK!", "undyne");
+			scr_text("* HEY! COME BACK HERE, PUNK!", "undyne", 5);
 		break;
 		
 		case "self_8":
-			scr_text("* ...", "undyne");
-			scr_text("* What now?", "undyne");
+			scr_text("* ...", "undyne", 4);
+			scr_text("* What now?", "undyne", 4);
 			scr_text("* It appears as if we need to sit and wait.", "asgore");
-			scr_text("* For?", "undyne");
+			scr_text("* For?", "undyne", 3);
 			scr_text("* Help...?", "asgore");
 			scr_text("* Any escape plan will be foiled instantly, it seems.", "asgore");
-			scr_text("* ...", "undyne");
-			scr_text("* That doesn't sound like the cop I know.", "undyne");
+			scr_text("* ...", "undyne", 4);
+			scr_text("* That doesn't sound like the cop I know.", "undyne", 3);
 			scr_text("* Undyne, I haven't been in that position in", "asgore");
 				scr_text_interrupt();
-			scr_text("* I know, Asgore, but...", "undyne");
-			scr_text("* Remember when I was a kid? When I tried to fight you?", "undyne");
-			scr_text("* I couldn't land a single hit. Kept falling flat on my face.", "undyne");
-			scr_text("* And you didn't laugh. You helped me up and started training me.", "undyne");
-			scr_text("* That's where a lot of my perseverance comes from. My sense of justice...", "undyne");
-			scr_text("* The cop I know would never back down from a challenge,", "undyne");
-			scr_text("* even when the odds are stacked against him a hundred to one.", "undyne");
+			scr_text("* I know, Asgore, but...", "undyne", 4);
+			scr_text("* Remember when I was a kid? When I tried to fight you?", "undyne", 1);
+			scr_text("* I couldn't land a single hit. Kept falling flat on my face.", "undyne", 7);
+			scr_text("* And you didn't laugh. You helped me up and started training me.", "undyne", 1);
+			scr_text("* That's where a lot of my perseverance comes from. My sense of justice...", "undyne", 1);
+			scr_text("* The cop I know would never back down from a challenge,", "undyne", 0);
+			scr_text("* even when the odds are stacked against him a hundred to one.", "undyne", 0);
 			scr_text("* ...", "asgore");
 			scr_text("* But after all this time?", "asgore");
 			scr_text("* I'm flattered, Undyne, but...", "asgore");
 			scr_text("* I'm not sure if I still have it in me.", "asgore");
-			scr_text("* Like HECK you don't!", "undyne");
-			scr_text("* C'mon, Asgore. You're not as weak as you think you are.", "undyne");
+			scr_text("* Like HECK you don't!", "undyne", 5);
+			scr_text("* C'mon, Asgore. You're not as weak as you think you are.", "undyne", 0);
 			scr_text("* But they'll", "asgore");
 				scr_text_interrupt();
-			scr_text("* Who cares if they're listening in???", "undyne");
-			scr_text("* They got us once, but they won't get us again.", "undyne");
-			scr_text("* And that's a cop's swear for you.", "undyne");
+			scr_text("* Who cares if they're listening in???", "undyne", 2);
+			scr_text("* They got us once, but they won't get us again.", "undyne", 0);
+			scr_text("* And that's a cop's swear for you.", "undyne", 0);
 			scr_text("* ...", "asgore");
 			scr_text("* You're right.", "asgore");
 			scr_text("* Let's figure this out.", "asgore");
-			scr_text("* NGAHHH!!! Heck yeah!!!", "undyne");
-		break;
-		
-		case "self_9":
-			// TODO: Asgore dark screen
-			scr_text("* It was a beautiful day, wasn't it?", "asgore");
-			scr_text("* The flowers were blooming, the birds were singing...", "asgore");
-			scr_text("* ...", "asgore");
-			scr_text("* Where did it all go so wrong?", "asgore");
-			scr_text("* I've put so many people in danger...", "asgore");
-			scr_text("* But who am I to dictate the fate of others?", "asgore");
-			scr_text("* No one has crowned me king. I do not have the authority I think I have.", "asgore");
-			scr_text("* Someone up there must be playing a joke on me.", "asgore");
-			scr_text("* Well. Whoever's watching...", "asgore");
-			scr_text("* I will be a joke no longer.", "asgore");
-			scr_text("* ...", "asgore");
-			scr_text("* It seems I have been talking to myself.", "asgore");
-			scr_text("* Focus on the now, Asgore.", "asgore");
-			// END
+			scr_text("* NGAHHH!!! Heck yeah!!!", "undyne", 6);
 		break;
 /*
 

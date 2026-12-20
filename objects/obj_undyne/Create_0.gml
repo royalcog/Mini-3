@@ -1,0 +1,17 @@
+event_inherited();   // obj_light_source's defaults
+
+// Mini-3: Undyne in the cell next to Asgore's
+sprite_index = spr_undyne_dw_spear_point;   // PLACEHOLDER pose
+image_speed  = 0;
+image_index  = 0;
+image_xscale = -2;   // face left, toward Asgore
+image_yscale = 2;
+depth = -340;        // same floor line as Asgore
+
+// her light: off until she speaks up, then fades in
+light_radius   = 120;
+light_offset_x = -49;   // middle of her body (sprite's origin is top-left and she's flipped), +12 for obj_lighting's shift
+light_offset_y = 54;
+light_strength = 0;
+light_target   = 0;
+light_on       = false;
