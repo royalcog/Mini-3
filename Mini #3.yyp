@@ -832,6 +832,7 @@
     {"id":{"name":"snd_toriel","path":"sounds/snd_toriel/snd_toriel.yy",},},
     {"id":{"name":"snd_tv_turn_off","path":"sounds/snd_tv_turn_off/snd_tv_turn_off.yy",},},
     {"id":{"name":"snd_ultraswing","path":"sounds/snd_ultraswing/snd_ultraswing.yy",},},
+    {"id":{"name":"snd_undyne","path":"sounds/snd_undyne/snd_undyne.yy",},},
     {"id":{"name":"snd_wing","path":"sounds/snd_wing/snd_wing.yy",},},
     {"id":{"name":"snd_won","path":"sounds/snd_won/snd_won.yy",},},
     {"id":{"name":"sng_asgorecastle","path":"sounds/sng_asgorecastle/sng_asgorecastle.yy",},},

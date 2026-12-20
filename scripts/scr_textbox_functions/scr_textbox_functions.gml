@@ -1479,6 +1479,12 @@ function scr_text(_text, _character = noone, _index = noone, _mode = noone, _fre
 			    snd[global.page_number] = snd_empty;   // swap for Pippins' voice blip
 			break;
 			
+			case "undyne":
+				// placeholder: no portrait or voice yet
+				scr_text_color_default(make_colour_rgb(80, 150, 255));
+				snd[global.page_number] = snd_empty;
+			break;
+			
 			case "empty":
 			    // no speaker_sprite set, text stays at default position
 				snd[global.page_number] = snd_empty;
