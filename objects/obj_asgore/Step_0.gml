@@ -1,3 +1,4 @@
 depth = -bbox_bottom;
 
-if (exc_t > 0) exc_t--;
+// the "!" goes away once the next dialogue starts
+if (exc_on && instance_exists(obj_textbox)) exc_on = false;

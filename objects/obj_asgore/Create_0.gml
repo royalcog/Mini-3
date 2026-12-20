@@ -15,20 +15,13 @@ light_offset_x = 12;     // obj_lighting shifts every light 12px left, this puts
 light_offset_y = -60;    // middle of his body, not his feet
 light_strength = 1;
 
-// --- surprised: a quick hop with a "!" over his head ---
-surprise_t   = -1;   // -1 = not hopping
-surprise_len = 14;   // frames the hop lasts
-hop_height   = 12;   // px he jumps (room px)
-exc_t        = 0;    // frames left on the "!"
-exc_len      = 40;
-
 // --- surprised: a "!" over his head ---
-exc_t   = 0;    // frames left on the "!"
-exc_len = 40;
+// it stays up until the next textbox opens
+exc_on = false;
 
 /// surprise([new_sprite]): "!" over his head, optionally swapping his sprite at the same moment
 surprise = function(_spr = noone)
 {
     if (_spr != noone) { sprite_index = _spr; image_index = 0; }
-    exc_t = exc_len;
+    exc_on = true;
 };

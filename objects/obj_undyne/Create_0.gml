@@ -16,5 +16,12 @@ light_strength = 0;
 light_target   = 0;
 light_on       = false;
 
-// "!" over her head when surprised
-exc_t = 0;
+// --- surprised: a "!" over her head ---
+// it stays up until the next textbox opens
+exc_on = false;
+
+/// surprise(): "!" over her head
+surprise = function()
+{
+    exc_on = true;
+};

@@ -121,9 +121,14 @@ function scr_game_text(_text_id)
 			scr_text("* I don't know, this whole situation seems", "undyne", 3);
 				scr_text_interrupt();
 			scr_text("* Fishy, perchance?", "friend");
-				scr_set_var_on_page_delayed(obj_bunker_friend, "alpha_target", 1, 0);   // Friend fades into view
-				scr_set_var_on_page_delayed(obj_asgore, "exc_t", 40, 20);              // both surprised
-				scr_set_var_on_page_delayed(obj_undyne, "exc_t", 40, 20);
+				// once the box closes: Friend appears and they're both surprised
+				// (the "!"s stay up until Z starts self_6)
+				scr_custom_call_after_textbox_delayed(function()
+				{
+					with (obj_bunker_friend) alpha_target = 1;
+					with (obj_asgore) surprise();
+					with (obj_undyne) surprise();
+				}, 10);
 		break;
 		
 		case "self_6":
