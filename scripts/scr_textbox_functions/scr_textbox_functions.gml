@@ -1480,9 +1480,9 @@ function scr_text(_text, _character = noone, _index = noone, _mode = noone, _fre
 			break;
 			
 			case "undyne":
-				// placeholder: no portrait or voice yet
+				global.speaker_sprite[global.page_number] = spr_undyne_dialogue;
 				scr_text_color_default(make_colour_rgb(80, 150, 255));
-				snd[global.page_number] = snd_empty;
+				snd[global.page_number] = snd_undyne;
 			break;
 			
 			case "empty":

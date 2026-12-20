@@ -45,7 +45,7 @@ function scr_game_text(_text_id)
 			scr_text("* I swear, when I get my hands on them, I'll", "asgore");
 				scr_text_interrupt();
 			scr_text("* It's no use, Asgore.", "undyne");
-			scr_text("* I've been here for a few days now.|* Or at least I think it's been a few days.", "undyne");
+			scr_text("* I've been here for a few days now.|* Or at least I think so.", "undyne");
 			scr_text("* Kinda losing track of time down here.", "undyne");
 			scr_text("* When were you taken?", "asgore");
 			scr_text("* Toriel called me in.|* Someone slashed the tires on her car.", "undyne");
@@ -64,7 +64,7 @@ function scr_game_text(_text_id)
 		
 		case "self_4":
 			scr_text("* Wait.", "asgore");
-			scr_text("* ?", "undyne");
+			scr_text("* ...?", "undyne");
 			scr_text("* Did you say there was a Dark Fountain in Tori's house?", "asgore");
 			scr_text("* ...yeah?", "undyne");
 			scr_text("* But how could that be...", "asgore");
@@ -85,13 +85,13 @@ function scr_game_text(_text_id)
 			scr_text("* I'm only asking!", "asgore");
 			scr_text("* ...it's mostly bread.", "undyne");
 			scr_text("* Oh dear.", "asgore");
-			scr_text("* Point is, SOMEONE's here. I just never catch them.", "undyne");
+			scr_text("* Point is, SOMEONE's here.|* I just never catch them.", "undyne");
 		break;
 		
 		case "self_5":
 			scr_text("* This must be why Flowery was so against me doing my research.", "asgore");
 			scr_text("* Who's... Flowery?", "undyne");
-			scr_text("* One of my... flowers. In my shop.", "asgore");
+			scr_text("* One of my... flowers.|* In my shop.", "asgore");
 			scr_text("* The one brave soul who really tested my patience...", "asgore");
 			scr_text("* And yet...", "asgore");
 			scr_text("* ...he never stopped caring for me.", "asgore");
@@ -102,7 +102,7 @@ function scr_game_text(_text_id)
 			scr_text("* Did you get a look at their face???", "undyne");
 			scr_text("* I...", "asgore");
 			scr_text("* It all happened so fast, but...", "asgore");
-			scr_text("* Clearly it was someone strong enough to drag both you and me down to this... jail?", "asgore");
+			scr_text("* Clearly it was someone strong enough to drag both you and me down here...", "asgore");
 			scr_text("* You ever met anyone with that much strength?", "undyne");
 			scr_text("* They could be an out-of-towner, Undyne. It is a possibility.", "asgore");
 			scr_text("* Asgore, when's the last time someone from another town came to visit here?", "undyne");
@@ -122,8 +122,8 @@ function scr_game_text(_text_id)
 		
 		case "self_6":
 			scr_text("* Who the HECK are you???", "undyne");
-			scr_text("* No one truly important. To you, at least.", "friend");
-			scr_text("* But you can call me your friend. Everyone does!", "friend");
+			scr_text("* No one truly important.|* To you, at least.", "friend");
+			scr_text("* But you can call me your friend.|* Everyone does!", "friend");
 			scr_text("* Were you the one that kidnapped us?", "undyne");
 			scr_text("* Me? No no no, I do not partake in such levels of violence, friend.", "friend");
 			scr_text("* ...usually.", "friend");
@@ -139,12 +139,12 @@ function scr_game_text(_text_id)
 			scr_text("* Patience, Undyne, patience.", "friend");
 			scr_text("* I know how DETERMINED you are to escape from here.", "friend");
 			scr_text("* Don't think I can't hear all your little conversations, friend.", "friend");
-			scr_text("* The bread one was my favorite.", "friend");
+			scr_text("* And yes, all we're going to give you is bread.", "friend");
 			scr_text("* Who... are you people?", "asgore");
 			scr_text("* That is not for you to know, Asgore. That is for you to discover over time.", "friend");
 			scr_text("* For now, just think of us as a group of friends trying to make the world a better place,", "friend");
 			scr_text("* through various acts of... \"generosity\".", "friend");
-			scr_text("* Generosity??? You kidnapped us! What the heck is your definition of generous?", "undyne");
+			scr_text("* Generosity??? You kidnapped us!|* What the heck is your definition of generous?", "undyne");
 			scr_text("* ...", "friend");
 			scr_text("* As to not bore you with the details, just understand this.", "friend");
 			scr_text("* There are a few more friends we still need to collect.", "friend");

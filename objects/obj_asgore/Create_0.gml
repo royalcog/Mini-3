@@ -1,19 +1,16 @@
-sprite_index = spr_asgore_armor_walk_left_mad;
+event_inherited();   // obj_light_source's defaults
+
+// Mini-3: Asgore in his cell in the Bunker, just coming to
+sprite_index = spr_asgore_armor_walk_right_look_down;   // PLACEHOLDER: royal outfit, standing, head down
+image_speed  = 0;
+image_index  = 0;
 image_xscale = 2;
 image_yscale = 2;
-depth = -102;        // in front of flowery
-reflect_offset = -3; // his reflection was floating a pixel below his feet
+depth = -bbox_bottom;
 
-// walks in only the first time in the opening room; coming back from the flashback, he's right where he was
-var _back = variable_global_exists("flashback_done") && global.flashback_done;
-if (room == rm_zero && !_back) scr_walk_in_setup(430, 500, 2.2);
-else
-{
-    walking = false;
-    if (room == rm_zero)
-    {
-        x = 430;
-        sprite_index = spr_asgore_armor_walk_up;
-        image_index  = 0;
-    }
-}
+// his light: the only thing you can see in the dark
+light_on       = true;
+light_radius   = 120;
+light_offset_x = 12;     // obj_lighting shifts every light 12px left, this puts it back on him
+light_offset_y = -60;    // middle of his body, not his feet
+light_strength = 1;

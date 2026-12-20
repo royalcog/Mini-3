@@ -1,1 +1,1 @@
-scr_walk_in_step();
+depth = -bbox_bottom;

@@ -1,1 +1,1 @@
-scr_draw_self_dream();
+draw_self();
