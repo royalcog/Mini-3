@@ -573,7 +573,7 @@ add = function(_run, _until = undefined, _wait = 0)
 {
     var _st = {};
     _st[$ "run"]   = _run;
-    _st[$ "until"] = _until;
+    _st.until_fn = _until;
     _st[$ "wait"]  = _wait;
     array_push(steps, _st);
 }

@@ -14,7 +14,7 @@ switch (phase)
 
     case "popping":
         pop_timer++;
-        var _t = clamp(pop_timer / pop_length, 0, 1);
+        _t = clamp(pop_timer / pop_length, 0, 1);
         x_scale = lerp(squish_x_scale, full_x_scale, _t);
 		if print_snd_played = false
 		{

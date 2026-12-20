@@ -77,7 +77,7 @@ if (instance_exists(obj_battlebox) && obj_battlebox.visible)
         // this cutout lined up with the box no matter what the camera is
         // doing, the same way the box itself always stays lined up with it
         var _p = scr_room_to_gui(_draw_x, _draw_y);
-                var _p = scr_room_to_gui(_draw_x, _draw_y);
+                _p = scr_room_to_gui(_draw_x, _draw_y);
         if (split_axis != "none")
         {
             var _k = (split_axis == "h") ? _p.sx : _p.sy;

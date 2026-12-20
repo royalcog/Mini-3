@@ -1,3 +1,4 @@
+// Feather disable GM2064   (values passed in through instance_create_*'s struct, not Variable Definitions)
 timer = 0;
 attack_duration = 720; // ~12 seconds at 60fps — tune as needed
 

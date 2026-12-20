@@ -18,7 +18,7 @@ function scr_ui_sequence_next()
 	    {
 	        var _cb = global.ui_seq_callback;
 	        global.ui_seq_callback = noone;
-	        _cb();
+			script_execute(_cb);
 	    }
 	    return;
 	}

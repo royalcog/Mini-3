@@ -1,5 +1,6 @@
 // F2: jump to a case
 if (keyboard_check_pressed(vk_f2)) {
+    // Feather disable once GM1017   (debug-only prompt; the sync version is fine on Windows)
     var _n = get_integer("Jump to case:", 1);
     if (_n >= 1) {
         ini_open("case_skip.ini");

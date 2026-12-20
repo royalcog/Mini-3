@@ -6,7 +6,7 @@ if (step_i < array_length(steps))
 {
     var _st = steps[step_i];
     if (!step_on) { step_on = true; step_t = 0; _st.run(); }
-    if (_st.until == undefined || _st.until())
+    if (_st.until_fn == undefined || _st.until_fn())
     {
         step_t++;
         if (step_t > _st.wait) { step_i++; step_on = false; }

@@ -1,3 +1,4 @@
+// Feather disable GM2064   (values passed in through instance_create_*'s struct, not Variable Definitions)
 // the Titan battle at the top of the tower: Susie, Ralsei & Queen in the middle, King + Lancer on the left, the Titan
 // on the right. obj_tower_top_scene calls scr_titan_battle_start() once King's laughed.
 //  - the party faces whoever they're aiming at (left for King / Lancer, right for the Titan)

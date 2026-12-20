@@ -1,3 +1,4 @@
+// Feather disable GM2064   (values passed in through instance_create_*'s struct, not Variable Definitions)
 timer++;
 
 // sample the soul's position periodically to build a trailing path

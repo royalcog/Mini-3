@@ -5,8 +5,8 @@ switch (state)
 {
         case "shrink":
 	        // glide to the middle of the bounce area while shrinking, carrying the soul along
-	        var _old_x = _bb.x;
-	        var _old_y = _bb.y;
+	        _old_x = _bb.x;
+	        _old_y = _bb.y;
 
 	        _bb.box_base_x = lerp(_bb.box_base_x, center_base_x, 0.12);
 	        _bb.box_base_y = lerp(_bb.box_base_y, center_base_y, 0.12);
@@ -74,8 +74,8 @@ switch (state)
         _ramp = 1 - sqr(1 - _ramp); // ease-out: most of the speed-up happens early, then it levels off
         move_speed = lerp(speed_start, speed_max, _ramp);
 
-        var _old_x = _bb.x;
-        var _old_y = _bb.y;
+        _old_x = _bb.x;
+        _old_y = _bb.y;
 
         _bb.box_base_x += lengthdir_x(move_speed, move_dir);
         _bb.box_base_y += lengthdir_y(move_speed, move_dir);
@@ -119,8 +119,8 @@ switch (state)
 
     // spades fade, box glides back to where it opened and grows back to full size
     case "wind_down":
-        var _old_x = _bb.x;
-        var _old_y = _bb.y;
+        _old_x = _bb.x;
+        _old_y = _bb.y;
 
         _bb.box_base_x = lerp(_bb.box_base_x, start_base_x, 0.1);
         _bb.box_base_y = lerp(_bb.box_base_y, start_base_y, 0.1);

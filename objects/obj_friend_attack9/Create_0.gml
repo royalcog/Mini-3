@@ -1,3 +1,4 @@
+// Feather disable GM2064   (values passed in through instance_create_*'s struct, not Variable Definitions)
 phase = "grab";
 timer = 0;
 depth = -200; // match the box's own layering for the tear visual

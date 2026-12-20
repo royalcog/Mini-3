@@ -9,7 +9,7 @@ if (step_i < array_length(steps))
         if (_st.run != undefined) _st.run();
         if (!instance_exists(id)) exit;   // (the last step)
     }
-    var _ok = (_st.until == undefined) || _st.until();
+    var _ok = (_st.until_fn == undefined) || _st.until_fn();
     if (_ok)
     {
         step_t++;

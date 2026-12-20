@@ -1,3 +1,4 @@
+// Feather disable GM2064   (values passed in through instance_create_*'s struct, not Variable Definitions)
 function scr_friend_bullet_explode(_bullet)
 {
     var _gold = make_color_rgb(255, 204, 0);

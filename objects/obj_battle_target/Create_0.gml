@@ -80,7 +80,7 @@ take_hit = function(_amount, _col)
         case "lancer":
             if (instance_exists(body))
             {
-                if (pre_hurt == undefined) pre_hurt = { spr: body.sprite_index, img: body.image_index };
+                pre_hurt ??= { spr: body.sprite_index, img: body.image_index };
                 body.sprite_index = hurt_sprite;
                 body.image_index  = 0;
             }

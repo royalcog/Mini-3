@@ -1,3 +1,4 @@
+// Feather disable GM2064   (values passed in through instance_create_*'s struct, not Variable Definitions)
 switch (phase)
 {
     case "start":
@@ -167,7 +168,7 @@ switch (phase)
 	        case "flash_wait":
 	            if (instance_number(obj_strip_flash) == 0)
 	            {
-	                var _interior = scr_get_box_interior();
+	                _interior = scr_get_box_interior();
 
 	                // left hand: launches from its normal spot at normal speed
 	                var _left_perp = lerp(_interior.y1, _interior.y2, rock_left_frac);
@@ -307,7 +308,7 @@ switch (phase)
 	            sub_timer--;
 	            if (!awaiting_punch && sub_timer <= 0 && instance_number(obj_friend_hand_punch) == 0)
 	            {
-	                var _interior = scr_get_box_interior();
+	                _interior = scr_get_box_interior();
 	                var _orientation = choose("vertical", "horizontal");
 	                var _frac = random_range(0.1, 0.9);
 	                var _side_pool = (_orientation == "vertical") ? ["up", "down"] : ["left", "right"];

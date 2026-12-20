@@ -1,3 +1,4 @@
+// Feather disable GM2064   (values passed in through instance_create_*'s struct, not Variable Definitions)
 if (!variable_instance_exists(id, "duration")) duration = 600; // ~10s default, override per-use
 
 timer = 0;

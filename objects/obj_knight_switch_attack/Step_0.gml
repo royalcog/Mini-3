@@ -115,7 +115,7 @@ switch (state)
         timer--;
         if (timer <= 0)
         {
-            var _s = get_soul();
+            _s = get_soul();
             if (instance_exists(_s)) _s.external_move = true; // hangs in place once the box is gone
             buster = instance_create_depth(0, 0, depth, obj_rude_buster);
             state = "buster";
@@ -126,7 +126,7 @@ switch (state)
     case "buster":
         if (!instance_exists(buster) || buster.broken)
         {
-            var _s = get_soul();
+            _s = get_soul();
             if (!instance_exists(_s)) { instance_destroy(); exit; }
             global.soul_mode = "lightblue";
             scr_soul_set_mode(_s, "lightblue"); // also puts it on the middle sector
@@ -174,7 +174,7 @@ switch (state)
         if (timer <= 0)
         {
             grid_on = false;
-            var _s = get_soul();
+            _s = get_soul();
             if (instance_exists(_s)) _s.external_move = true;
             global.soul_mode = "red"; // the box's fresh soul comes out red
 
@@ -205,7 +205,7 @@ switch (state)
         if (box2.state == "idle")
         {
             if (instance_exists(_old)) instance_destroy(_old); // the box already made a fresh red one
-            var _s = get_soul();
+            _s = get_soul();
             if (instance_exists(_s)) flash_at(_s.x, _s.y, red_color);
             timer = 30;
             state = "finale_wait";
@@ -220,7 +220,7 @@ switch (state)
     case "finale":
         if (!instance_exists(obj_battlebox)) { instance_destroy(); exit; }
         timer--;
-        var _n = array_length(finale_patterns);
+        _n = array_length(finale_patterns);
         if (timer <= 0 && vi < _n)
         {
             spawn_red(finale_patterns[vi], finale_charge);

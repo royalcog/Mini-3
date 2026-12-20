@@ -1,3 +1,4 @@
+// Feather disable GM2064   (values passed in through instance_create_*'s struct, not Variable Definitions)
 if (spawn_state == "active")
 {
     var _axis_min = 0;

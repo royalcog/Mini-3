@@ -24,8 +24,8 @@ switch (state) {
 
     case "loop": {
         // quadratic curve: out to the right and up, curling back down
-        var _k  = min(1, t / loop_time);
-        var _e  = 1 - power(1 - _k, 2);                                  // fast out, slowing into the curl
+        _k  = min(1, t / loop_time);
+        _e  = 1 - power(1 - _k, 2);                               // fast out, slowing into the curl
         var _p1x = x0 + loop_out * 1.4,  _p1y = y0 - loop_up * 1.6;      // the curve's pull point
         var _p2x = x0 + loop_out * (1 - loop_back) + 40,  _p2y = y0 + loop_drop;
         var _px = x, _py = y;

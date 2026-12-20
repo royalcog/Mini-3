@@ -142,7 +142,7 @@ switch (state)
             if (global.music != noone) audio_stop_sound(global.music);
             global.music = noone;
             global.song  = noone;
-            if (on_party_wipe != noone) on_party_wipe();
+            if (on_party_wipe != noone) script_execute(on_party_wipe);
             instance_destroy();
         }
     break;
@@ -163,7 +163,7 @@ switch (state)
             break;
         }
 
-        var _atk = _round.attackers[attack_index];
+        _atk = _round.attackers[attack_index];
         // a line before this attacker goes (e.g. Ralsei: "Let's try this...")
         if (variable_struct_exists(_atk, "pre_talk") && !pre_talk_done)
         {
@@ -214,7 +214,7 @@ switch (state)
     break;
 
     case "attacking_anim_wait":
-        var _atk = _round.attackers[attack_index];
+        _atk = _round.attackers[attack_index];
 
         // fire the swing sound once the animation reaches its configured frame (default: frame 0, already handled above)
         if (!attack_sound_played && variable_struct_exists(_atk, "attack_sound") && instance_exists(_atk.attacker))
@@ -234,7 +234,7 @@ switch (state)
     break;
 
     case "attacking_hit":
-        var _atk = _round.attackers[attack_index];
+        _atk = _round.attackers[attack_index];
         var _dmg = _atk.damage;
 
         // Susie hits twice as hard once she's taken in the soul (Knight attack 4)
@@ -253,7 +253,7 @@ switch (state)
 
     // hold until the damage number over King has fully faded before this character stands down
     case "attacking_popup_wait":
-        var _atk = _round.attackers[attack_index];
+        _atk = _round.attackers[attack_index];
         if (attack_popup != noone)
         {
             if (!instance_exists(attack_popup))
@@ -284,7 +284,7 @@ switch (state)
     break;
 
     case "attacking_revert":
-	    var _atk = _round.attackers[attack_index];
+	    _atk = _round.attackers[attack_index];
 	    if (variable_struct_exists(_atk, "attacker") && variable_struct_exists(_atk, "idle_sprite") && instance_exists(_atk.attacker))
 	    {
 	        var _hold = variable_struct_exists(_atk, "idle_hold") && _atk.idle_hold;
@@ -360,7 +360,7 @@ switch (state)
 	            state = end_stop_battle ? "stop_battle" : "battle_end";
 	            break;
 	        }
-	        if (on_end_warp != noone) on_end_warp();
+	        if (on_end_warp != noone) script_execute(on_end_warp);
 	        // above the TALKbox (-9999) and the UI so everything goes black together
 	        var _fader = instance_create_depth(0, 0, -10004, obj_cutscenefade);
 	        _fader.fade_target = 1;

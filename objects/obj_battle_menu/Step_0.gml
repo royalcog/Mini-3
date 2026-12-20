@@ -323,7 +323,7 @@ switch (state)
             script_list = false;
             set_text("");
             t = 0;
-            _sc.then();
+            _sc.then_fn();
             break;
         }
         var _st = _sc.steps[_sc.i];

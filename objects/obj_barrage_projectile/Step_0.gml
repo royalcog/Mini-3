@@ -26,6 +26,8 @@ if (beep_flash_timer > 0)
     }
 }
 
+var _t = 0;   // set by the arc/straight branches below
+
 if (mode == "directional")
 {
     x += dir_x * move_speed;
@@ -35,7 +37,7 @@ if (mode == "directional")
 else if (mode == "arc")
 {
     timer++;
-    var _t = clamp(timer / travel_time, 0, 1);
+    _t = clamp(timer / travel_time, 0, 1);
     x = lerp(start_x, target_x, _t);
     y = lerp(start_y, target_y, _t) - (sin(_t * pi) * arc_height);
     image_angle = animate ? (image_angle + spin_speed) : point_direction(start_x, start_y, target_x, target_y);
@@ -43,7 +45,7 @@ else if (mode == "arc")
 else if (mode == "straight")
 {
     timer++;
-    var _t = clamp(timer / travel_time, 0, 1);
+    _t = clamp(timer / travel_time, 0, 1);
     x = lerp(start_x, target_x, _t);
     y = lerp(start_y, target_y, _t);
     if (animate)
