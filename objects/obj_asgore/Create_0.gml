@@ -16,12 +16,12 @@ light_offset_y = -60;    // middle of his body, not his feet
 light_strength = 1;
 
 // --- surprised: a "!" over his head ---
-// it stays up until the next textbox opens
-exc_on = false;
+exc_t   = 0;    // frames left on the "!"
+exc_len = 60;   // how long it stays up (60 = 1 second)
 
 /// surprise([new_sprite]): "!" over his head, optionally swapping his sprite at the same moment
 surprise = function(_spr = noone)
 {
     if (_spr != noone) { sprite_index = _spr; image_index = 0; }
-    exc_on = true;
+    exc_t = exc_len;
 };

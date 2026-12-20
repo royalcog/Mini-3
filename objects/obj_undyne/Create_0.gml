@@ -6,7 +6,7 @@ image_speed  = 0;
 image_index  = 0;
 image_xscale = 2;    // her sprite already faces Asgore
 image_yscale = 2;
-depth = -340;        // same floor line as Asgore
+depth = -240;        // same floor line as Asgore
 
 // her light: off until she speaks up, then fades in
 light_radius   = 120;
@@ -17,11 +17,11 @@ light_target   = 0;
 light_on       = false;
 
 // --- surprised: a "!" over her head ---
-// it stays up until the next textbox opens
-exc_on = false;
+exc_t   = 0;    // frames left on the "!"
+exc_len = 60;   // how long it stays up (60 = 1 second)
 
 /// surprise(): "!" over her head
 surprise = function()
 {
-    exc_on = true;
+    exc_t = exc_len;
 };
