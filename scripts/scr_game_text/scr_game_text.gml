@@ -28,12 +28,14 @@ function scr_game_text(_text_id)
 			scr_text("* Someone? Anyone?", "asgore");
 			scr_text("* ...", "asgore");
 			scr_text("* ...please?", "asgore");
+				// once the box closes: a beat of silence, then the bars clang and Asgore jumps
+				// (Z starts self_3 when you're ready)
+				scr_snd_after_textbox_delayed(snd_locker, 1, 30);   // PLACEHOLDER metal bar clang
+				scr_custom_call_after_textbox_delayed(function() { with (obj_asgore) surprise(spr_asgore_armor_walk_right_mad); }, 32);
 		break;
 		
 		case "self_3":
 			scr_text("* H-Hello?", "asgore");
-				scr_snd_on_page(snd_locker, 1);   // PLACEHOLDER metal bar clang
-				scr_set_var_on_page_delayed(obj_asgore, "sprite_index", spr_asgore_armor_walk_right, 0);   // PLACEHOLDER surprised: head snaps up
 			scr_text("* Is someone there?", "asgore");
 			scr_text("* ...Asgore?", "undyne", 4);
 			scr_text("* Undyne, is that you!?", "asgore");

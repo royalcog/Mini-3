@@ -842,6 +842,8 @@
     {"name":"spr_flowery_walk_down_right","order":2,"path":"sprites/spr_flowery_walk_down_right/spr_flowery_walk_down_right.yy",},
     {"name":"spr_fountain_bottom","order":1,"path":"sprites/spr_fountain_bottom/spr_fountain_bottom.yy",},
     {"name":"spr_foutnain_middle","order":2,"path":"sprites/spr_foutnain_middle/spr_foutnain_middle.yy",},
+    {"name":"spr_friend_body_back","order":13,"path":"sprites/spr_friend_body_back/spr_friend_body_back.yy",},
+    {"name":"spr_friend_body","order":12,"path":"sprites/spr_friend_body/spr_friend_body.yy",},
     {"name":"spr_friend_hand_gun","order":4,"path":"sprites/spr_friend_hand_gun/spr_friend_hand_gun.yy",},
     {"name":"spr_friend_hand_paper","order":2,"path":"sprites/spr_friend_hand_paper/spr_friend_hand_paper.yy",},
     {"name":"spr_friend_hand_rotate","order":3,"path":"sprites/spr_friend_hand_rotate/spr_friend_hand_rotate.yy",},
