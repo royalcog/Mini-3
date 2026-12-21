@@ -25,3 +25,17 @@ surprise = function()
 {
     exc_t = exc_len;
 };
+
+// --- getting hit from behind (self_6) ---
+// set hit_t to 0 to start: a whoosh, the hit (flash + shake), then she topples over
+hit_t       = -1;
+hit_at      = 14;    // frames from the whoosh to the hit
+flash_len   = 6;     // frames she flashes white
+shake_len   = 12;    // frames she shakes after the hit
+flash       = 0;
+shake_x     = 0;
+
+// 0 = standing, 1 = lying on the floor. Set fall_target to 0 to get her back up.
+fall        = 0;
+fall_target = 0;
+fall_speed  = 0.06;  // ~16 frames to fall

@@ -12,3 +12,9 @@ scale = 2;           // same scale as Asgore/Undyne
 alpha        = 0;
 alpha_target = 0;    // set to 1 to fade in, 0 to fade out
 fade_speed   = 0.03; // ~0.5s
+
+// laugh: set laugh_t to 0 to start. He shakes for as long as the laugh sound lasts.
+laugh_t     = -1;
+laugh_len   = round(audio_sound_length(snd_friendlaugh) * 60);
+laugh_shake = 2;     // px (room px)
+shake_x     = 0;

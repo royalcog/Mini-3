@@ -69,7 +69,8 @@ function scr_game_text(_text_id)
 		case "self_4":
 			scr_text("* Wait.", "asgore", 43);
 			scr_text("* ...?", "undyne", 13);
-			scr_text("* If you ended up in a Dark World...|* Then there was a Dark Fountain in Tori's house?", "asgore", 41);
+			scr_text("* If you ended up in a Dark World...", "asgore", 44);
+			scr_text("* ...then there was a Dark Fountain in Tori's house?", "asgore", 41);
 			scr_text("* ...I guess?", "undyne", 10);
 			scr_text("* But how could that be...", "asgore", 42);
 			scr_text("* And whoever took us...|* They weren't in her house...?", "asgore", 43);
@@ -84,11 +85,11 @@ function scr_game_text(_text_id)
 			scr_text("* Have they been at least... taking care of you?", "asgore", 43);
 			scr_text("* I haven't actually seen who \"they\" are yet.", "undyne", 14);
 			scr_text("* Meals just keep showing up in my cell with no one around.", "undyne", 17);
-			scr_text("* ...are they at least good meals?", "asgore", 39);
+			scr_text("* ...are they at least good meals?", "asgore", 33);
 			scr_text("* Asgore.", "undyne", 12);
-			scr_text("* I'm only asking!", "asgore", 40);
+			scr_text("* I'm only asking.", "asgore", 34);
 			scr_text("* ...it's mostly bread.", "undyne", 16);
-			scr_text("* Oh dear.", "asgore", 44);
+			scr_text("* Oh dear.", "asgore", 19);
 			scr_text("* Point is, SOMEONE's here.|* I just never catch them.", "undyne", 10);
 		break;
 		
@@ -102,18 +103,18 @@ function scr_game_text(_text_id)
 			scr_text("* I saw him badly wounded before I was taken back up into this world, but...", "asgore", 21);
 			scr_text("* Wait, the kidnapper brought you through town too?", "undyne", 8);
 			scr_text("* ...", "asgore", 43);
-			scr_text("* I guess so?", "asgore", 43);
+			scr_text("* I guess so?", "asgore", 46);
 			scr_text("* Did you get a look at their face???", "undyne", 8);
 			scr_text("* I...", "asgore", 44);
 			scr_text("* It all happened so fast, but...", "asgore", 22);
 			scr_text("* Clearly it was someone strong enough to drag both you and me down here...", "asgore", 46);
 			scr_text("* You ever met anyone with that much strength?", "undyne", 10);
-			scr_text("* They could be an out-of-towner, Undyne. It is a possibility.", "asgore", 36);
+			scr_text("* They could be an out-of-towner, Undyne.|* It is a possibility.", "asgore", 36);
 			scr_text("* Asgore, when's the last time someone from another town came to visit here?", "undyne", 12);
 			scr_text("* Well, Susie came with her family from somewhere else...", "asgore", 32);
 			scr_text("* And I know Mr. Sans and his brother travelled to us as well...", "asgore", 32);
 			scr_text("* Asgore, it wasn't someone from town.", "undyne", 10);
-			scr_text("* I'm a cop. I know EVERYONE here.", "undyne", 11);
+			scr_text("* I'm a cop.|* I know EVERYONE here.", "undyne", 11);
 			scr_text("* What if it was... someone hurt? Damaged?", "asgore", 43);
 			scr_text("* Someone hidden enough to blend in with the night?", "asgore", 46);
 			scr_text("* ...", "undyne", 13);
@@ -154,7 +155,8 @@ function scr_game_text(_text_id)
 			scr_text("* That is not for you to know, Asgore. That is for you to discover over time.", "friend");
 			scr_text("* For now, just think of us as a group of friends trying to make the world a better place,", "friend");
 			scr_text("* through various acts of... \"generosity\".", "friend");
-			scr_text("* Generosity??? You kidnapped us!|* What the heck is your definition of generous?", "undyne", 8);
+			scr_text("* Generosity??? You kidnapped us!", "undyne", 8);
+			scr_text("* What the heck is your definition of generous???", "undyne", 18);
 			scr_text("* ...", "friend");
 			scr_text("* As to not bore you with the details, just understand this.", "friend");
 			scr_text("* There are a few more friends we still need to collect.", "friend");
@@ -163,8 +165,11 @@ function scr_game_text(_text_id)
 			scr_text("* Finally WHAT?", "undyne", 8);
 			scr_text("* In case you didn't know, punk, I'm a COP, so", "undyne", 11);
 				scr_text_interrupt();
-			// TODO: an unseen projectile hits Undyne from behind (before the next line)
 			scr_text("* Undyne!", "asgore", 41);
+				// box hides: something unseen hits Undyne from behind and she goes down. Z brings this line in.
+				scr_text_wait();
+				scr_set_var_on_page_delayed(obj_undyne, "hit_t", 0, 20);
+				scr_set_var_on_page_delayed(obj_asgore, "exc_t", 60, 34);   // Asgore's "!" as she's hit
 			scr_text("* ...", "asgore", 29);
 		break;
 		
@@ -173,13 +178,18 @@ function scr_game_text(_text_id)
 			scr_text("* You've already got us here...", "asgore", 44);
 			scr_text("* Why waste your time punishing us further?", "asgore", 46);
 			scr_text("* A waste? Of MY time?", "friend");
-			// TODO: Friend laughs
 			scr_text("* You've got all of this terribly wrong, Asgore.", "friend");
+				// box hides: Friend laughs. Z brings this line in.
+				scr_text_wait();
+				scr_set_var_on_page_delayed(obj_bunker_friend, "laugh_t", 0, 10);
 			scr_text("* It's just a matter of time before you understand.", "friend");
 			scr_text("* Now, I will be taking my leave.", "friend");
 			scr_text("* Salutations, my friends!", "friend");
-			// TODO: Friend leaves
 			scr_text("* HEY! COME BACK HERE, PUNK!", "undyne", 8);
+				// box hides: Friend fades away, then Undyne jumps back up. Z brings this line in.
+				scr_text_wait();
+				scr_set_var_on_page_delayed(obj_bunker_friend, "alpha_target", 0, 10);
+				scr_set_var_on_page_delayed(obj_undyne, "fall_target", 0, 50);
 		break;
 		
 		case "self_8":
@@ -202,7 +212,7 @@ function scr_game_text(_text_id)
 			scr_text("* even when the odds are stacked against him a hundred to one.", "undyne", 11);
 			scr_text("* ...", "asgore", 48);
 			scr_text("* But after all this time?", "asgore", 43);
-			scr_text("* I'm flattered, Undyne, but...", "asgore", 39);
+			scr_text("* I'm flattered, Undyne, but...", "asgore", 47);
 			scr_text("* I'm not sure if I still have it in me.", "asgore", 21);
 			scr_text("* Like HECK you don't!", "undyne", 8);
 			scr_text("* C'mon, Asgore. You're not as weak as you think you are.", "undyne", 9);
@@ -214,11 +224,11 @@ function scr_game_text(_text_id)
 			scr_text("* ...", "asgore", 13);
 			scr_text("* You're right.", "asgore", 27);
 			scr_text("* Let's figure this out.", "asgore", 26);
-			scr_text("* NGAHHH!!! Heck yeah!!!", "undyne", 8);
+			scr_text("* NGAHHH!!!|* Heck yeah!!!", "undyne", 8);
 		break;
 		
 		case "self_9":
-			// TODO: Asgore dark screen
+			scr_flashback_dark(true);   // fade to black + no portraits from here on
 			scr_text("* It was a beautiful day, wasn't it?", "asgore", 12);
 			scr_text("* The flowers were blooming, the birds were singing...", "asgore", 9);
 			scr_text("* ...", "asgore", 47);
