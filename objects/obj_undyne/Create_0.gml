@@ -1,7 +1,7 @@
 event_inherited();   // obj_light_source's defaults
 
 // Mini-3: Undyne in the cell next to Asgore's
-sprite_index = spr_undyne_dw_spear_point;   // PLACEHOLDER pose
+sprite_index = spr_undyne_dw_spear_point_no_hat;   // PLACEHOLDER pose
 image_speed  = 0;
 image_index  = 0;
 image_xscale = 2;    // her sprite already faces Asgore

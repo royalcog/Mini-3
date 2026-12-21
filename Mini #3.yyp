@@ -1692,7 +1692,7 @@
     {"id":{"name":"spr_UI_Susie_Queen_Ralsei","path":"sprites/spr_UI_Susie_Queen_Ralsei/spr_UI_Susie_Queen_Ralsei.yy",},},
     {"id":{"name":"spr_UI","path":"sprites/spr_UI/spr_UI.yy",},},
     {"id":{"name":"spr_undyne_dialogue","path":"sprites/spr_undyne_dialogue/spr_undyne_dialogue.yy",},},
-    {"id":{"name":"spr_undyne_dw_spear_point","path":"sprites/spr_undyne_dw_spear_point/spr_undyne_dw_spear_point.yy",},},
+    {"id":{"name":"spr_undyne_dw_spear_point_no_hat","path":"sprites/spr_undyne_dw_spear_point_no_hat/spr_undyne_dw_spear_point_no_hat.yy",},},
     {"id":{"name":"spr_wall","path":"sprites/spr_wall/spr_wall.yy",},},
     {"id":{"name":"spr_warp_block","path":"sprites/spr_warp_block/spr_warp_block.yy",},},
     {"id":{"name":"spr_wavechain_box","path":"sprites/spr_wavechain_box/spr_wavechain_box.yy",},},

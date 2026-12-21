@@ -1,6 +1,6 @@
 {
   "$GMSprite":"v2",
-  "%Name":"spr_undyne_dw_spear_point",
+  "%Name":"spr_undyne_dw_spear_point_no_hat",
   "bboxMode":0,
   "bbox_bottom":53,
   "bbox_left":0,
@@ -22,7 +22,7 @@
   "layers":[
     {"$GMImageLayer":"","%Name":"baf6d154-e9af-4399-aebe-0693b84098e7","blendMode":0,"displayName":"default","isLocked":false,"name":"baf6d154-e9af-4399-aebe-0693b84098e7","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
-  "name":"spr_undyne_dw_spear_point",
+  "name":"spr_undyne_dw_spear_point_no_hat",
   "nineSlice":null,
   "origin":0,
   "parent":{
@@ -34,7 +34,7 @@
   "resourceVersion":"2.0",
   "sequence":{
     "$GMSequence":"v1",
-    "%Name":"spr_undyne_dw_spear_point",
+    "%Name":"spr_undyne_dw_spear_point_no_hat",
     "autoRecord":true,
     "backdropHeight":768,
     "backdropImageOpacity":0.5,
@@ -58,7 +58,7 @@
       "resourceType":"KeyframeStore<MomentsEventKeyframe>",
       "resourceVersion":"2.0",
     },
-    "name":"spr_undyne_dw_spear_point",
+    "name":"spr_undyne_dw_spear_point_no_hat",
     "playback":1,
     "playbackSpeed":5.0,
     "playbackSpeedType":0,
@@ -70,10 +70,10 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c1a5e1c2-ccce-4103-9ff5-72bde77227dd","path":"sprites/spr_undyne_dw_spear_point/spr_undyne_dw_spear_point.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"c1a5e1c2-ccce-4103-9ff5-72bde77227dd","path":"sprites/spr_undyne_dw_spear_point_no_hat/spr_undyne_dw_spear_point_no_hat.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"f54ecb23-f1c4-41bb-a9ae-f0a19bb03b26","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5b88b729-5646-46c4-8972-23edb08d1ecc","path":"sprites/spr_undyne_dw_spear_point/spr_undyne_dw_spear_point.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5b88b729-5646-46c4-8972-23edb08d1ecc","path":"sprites/spr_undyne_dw_spear_point_no_hat/spr_undyne_dw_spear_point_no_hat.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"b9fa5a09-4e00-46ad-b8b0-1fe5af064d26","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],

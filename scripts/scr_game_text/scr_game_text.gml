@@ -14,20 +14,20 @@ function scr_game_text(_text_id)
 	{
 		case "self_1":
 			// TODO: pitch black, Asgore just waking up
-			scr_text("* ...", "asgore");
-			scr_text("* Where... am I?", "asgore");
-			scr_text("* My head...", "asgore");
-			scr_text("* Flowery...", "asgore");
-			scr_text("* ...Kris...", "asgore");
-			scr_text("* Kris! I need to-!", "asgore");
-			scr_text("* But I can't... see anything...", "asgore");
+			scr_text("* ...", "asgore", 9);
+			scr_text("* Where... am I?", "asgore", 12);
+			scr_text("* My head...", "asgore", 13);
+			scr_text("* Flowery...", "asgore", 12);
+			scr_text("* ...Kris...", "asgore", 13);
+			scr_text("* Kris! I need to-!", "asgore", 41);
+			scr_text("* But I can't... see anything...", "asgore", 43);
 		break;
 		
 		case "self_2":
-			scr_text("* Can anyone... hear me?", "asgore");
-			scr_text("* Someone? Anyone?", "asgore");
-			scr_text("* ...", "asgore");
-			scr_text("* ...please?", "asgore");
+			scr_text("* Can anyone... hear me?", "asgore", 44);
+			scr_text("* Someone? Anyone?", "asgore", 22);
+			scr_text("* ...", "asgore", 30);
+			scr_text("* ...please?", "asgore", 21);
 				// once the box closes: a beat of silence, then the bars clang and Asgore jumps
 				// (Z starts self_3 when you're ready)
 				scr_snd_after_textbox_delayed(snd_locker, 1, 30);   // PLACEHOLDER metal bar clang
@@ -35,52 +35,52 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_3":
-			scr_text("* H-Hello?", "asgore");
-			scr_text("* Is someone there?", "asgore");
-			scr_text("* ...Asgore?", "undyne", 4);
-			scr_text("* Undyne, is that you!?", "asgore");
-			scr_text("* Yeah, it's me.", "undyne", 1);
+			scr_text("* H-Hello?", "asgore", 41);
+			scr_text("* Is someone there?", "asgore", 42);
+			scr_text("* ...Asgore?", "undyne", 13);
+			scr_text("* Undyne, is that you!?", "asgore", 19);
+			scr_text("* Yeah, it's me.", "undyne", 10);
 				scr_set_var_on_page_delayed(obj_undyne, "light_target", 1, 0);   // her light fades in
-			scr_text("* Where are we? Where did that... thing...", "asgore");
-			scr_text("* We're in the Bunker, Asgore.", "undyne", 3);
-			scr_text("* Some PUNK kidnapped us and dragged us down here.", "undyne", 2);
-			scr_text("* ...", "asgore");
-			scr_text("* So it was THEM that opened the fountain in my shop?", "asgore");
-			scr_text("* I swear, when I get my hands on them, I'll", "asgore");
+			scr_text("* Where are we?|* Where did that... thing...", "asgore", 46);
+			scr_text("* We're in the Bunker, Asgore.", "undyne", 11);
+			scr_text("* Some PUNK kidnapped us and dragged us down here.", "undyne", 12);
+			scr_text("* ...", "asgore", 30);
+			scr_text("* So it was THEM that opened the fountain in my shop?", "asgore", 29);
+			scr_text("* I swear, when I get my hands on them, I'll", "asgore", 31);
 				scr_text_interrupt();
-			scr_text("* It's no use, Asgore.", "undyne", 3);
-			scr_text("* I've been here for a few days now.|* Or at least I think so.", "undyne", 4);
-			scr_text("* Kinda losing track of time down here.", "undyne", 4);
-			scr_text("* When were you taken?", "asgore");
-			scr_text("* Toriel called me in.|* Someone slashed the tires on her car.", "undyne", 3);
-			scr_text("* So I walked into the house to check it out, and then I just...", "undyne", 3);
-			scr_text("* ...somehow ended up wherever THAT place was?", "undyne", 4);
-			scr_text("* Undyne... that was a Dark World.", "asgore");
-			scr_text("* The thing I kept telling you about.", "asgore");
-			scr_text("* ...oh.", "undyne", 4);
-			scr_text("* Well, uh...", "undyne", 4);
-			scr_text("* Guess you weren't really crazy after all, huh?", "undyne", 1);
-			scr_text("* ...", "asgore");
-			scr_text("* Sorry, Asgore.", "undyne", 4);
-			scr_text("* It's okay, Undyne, I just", "asgore");
+			scr_text("* Don't get your hopes up, Asgore.", "undyne", 13);
+			scr_text("* I've been here for a few days now.|* Or at least I think so.", "undyne", 14);
+			scr_text("* Kinda losing track of time down here.", "undyne", 15);
+			scr_text("* When were you taken?", "asgore", 26);
+			scr_text("* Toriel called me in.|* Someone slashed the tires on her car.", "undyne", 13);
+			scr_text("* So I walked into the house to check it out, and then I just...", "undyne", 10);
+			scr_text("* ...somehow ended up wherever THAT place was?", "undyne", 8);
+			scr_text("* Undyne... that was a Dark World.", "asgore", 29);
+			scr_text("* The thing I kept telling you about.", "asgore", 30);
+			scr_text("* ...oh.", "undyne", 13);
+			scr_text("* Well, uh...", "undyne", 14);
+			scr_text("* Guess you weren't really crazy after all, huh?", "undyne", 11);
+			scr_text("* ...", "asgore", 48);
+			scr_text("* Sorry, Asgore.", "undyne", 17);
+			scr_text("* It's okay, Undyne, I just", "asgore", 46);
 				scr_text_interrupt();
 		break;
 		
 		case "self_4":
-			scr_text("* Wait.", "asgore");
-			scr_text("* ...?", "undyne", 3);
-			scr_text("* Did you say there was a Dark Fountain in Tori's house?", "asgore");
-			scr_text("* ...yeah?", "undyne", 3);
-			scr_text("* But how could that be...", "asgore");
-			scr_text("* I assume that thing wasn't... in her house...?", "asgore");
-			scr_text("* Didn't see it.", "undyne", 3);
-			scr_text("* I did see Susie there, though, if that means anything.", "undyne", 1);
-			scr_text("* Well, it could only have been one of a few people, and...", "asgore");
-			scr_text("* As much as I believe it wasn't my family, I don't think Susie made it either.", "asgore");
-			scr_text("* She may not be the best influence on Kris, but she wouldn't go THAT far...", "asgore");
-			scr_text("* ...as far as I know.", "asgore");
-			scr_text("* Well, regardless.", "undyne", 3);
-			scr_text("* Now that there's someone else here, I can finally work out an escape plan.", "undyne", 0);
+			scr_text("* Wait.", "asgore", 43);
+			scr_text("* ...?", "undyne", 13);
+			scr_text("* Did you say there was a Dark Fountain in Tori's house?", "asgore", 41);
+			scr_text("* ...yeah?", "undyne", 10);
+			scr_text("* But how could that be...", "asgore", 42);
+			scr_text("* I assume that thing wasn't... in her house...?", "asgore", 43);
+			scr_text("* Didn't see it.", "undyne", 12);
+			scr_text("* I did see Susie there, though, if that means anything.", "undyne", 10);
+			scr_text("* Well, it could only have been one of a few people, but...", "asgore", 44);
+			scr_text("* As much as I believe it wasn't my family, I don't think Susie made it either.", "asgore", 30);
+			scr_text("* She may not be the best influence on Kris, but she wouldn't go THAT far...", "asgore", 36);
+			scr_text("* ...as far as I know.", "asgore", 24);
+			scr_text("* Well, regardless.", "undyne", 14);
+			scr_text("* Now that you're here, I can finally discuss an escape plan with someone.", "undyne", 11);
 			scr_text("* Have they been at least... taking care of you?", "asgore");
 			scr_text("* I haven't actually seen who \"they\" are yet.", "undyne", 3);
 			scr_text("* Meals just keep showing up in my cell with no one around.", "undyne", 4);
