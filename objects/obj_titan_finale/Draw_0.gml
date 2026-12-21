@@ -239,7 +239,7 @@ if (fin.st == "leap" || fin.st == "white")
         {
             var _yy = _l.y0 + ((_l.name == "Jevil") ? sin(t / 14) * 4 : 0);
             var _f = (_l[$ "anim"] == true) ? _l.f : 0;
-			draw_sprite_ext(_l.spr, _f, _ox + _x, _oy + _y, _l.s, _l.s, 0, c_white, 1);
+			draw_sprite_ext(_l.spr, _f, _ox + _l.x0, _oy + _yy, _l.s, _l.s, 0, c_white, 1);
             continue;
         }
         var _x = lerp(_l.x0, _l.x1, _l.k), _y = lerp(_l.y0, _l.y1, _l.k) - _l.h * 4 * _l.k * (1 - _l.k);
