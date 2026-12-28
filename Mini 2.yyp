@@ -331,6 +331,7 @@
     {"id":{"name":"obj_bouncy","path":"objects/obj_bouncy/obj_bouncy.yy",},},
     {"id":{"name":"obj_box_bullet_drawer","path":"objects/obj_box_bullet_drawer/obj_box_bullet_drawer.yy",},},
     {"id":{"name":"obj_box_red_flash","path":"objects/obj_box_red_flash/obj_box_red_flash.yy",},},
+    {"id":{"name":"obj_bunker_box","path":"objects/obj_bunker_box/obj_bunker_box.yy",},},
     {"id":{"name":"obj_bunker_friend","path":"objects/obj_bunker_friend/obj_bunker_friend.yy",},},
     {"id":{"name":"obj_bunker_scene","path":"objects/obj_bunker_scene/obj_bunker_scene.yy",},},
     {"id":{"name":"obj_cafetable","path":"objects/obj_cafetable/obj_cafetable.yy",},},

@@ -106,7 +106,7 @@ function scr_game_text(_text_id)
 			scr_text("* Did you get a look at their face???", "undyne", 8);
 			scr_text("* I...", "asgore", 44);
 			scr_text("* It all happened so fast, but...", "asgore", 22);
-			scr_text("* Clearly it was someone strong enough to drag both you and I down here...", "asgore", 46);
+			scr_text("* Clearly it was someone strong enough to drag both you and me down here...", "asgore", 46);
 			scr_text("* You ever met anyone with that much strength?", "undyne", 10);
 			scr_text("* They could be an out-of-towner, Undyne.|* It is a possibility.", "asgore", 36);
 			scr_text("* Asgore, when's the last time someone from another town came to visit us?", "undyne", 12);
@@ -173,9 +173,10 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_7":
+			if (!instance_exists(obj_bunker_box)) instance_create_depth(0, 0, -6000, obj_bunker_box);
 			scr_text("* Gh... what'd you do to me?", "undyne", 16);
-				// TODO: BOX OPENS with both souls
 				scr_text_wait();
+				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "open", 0);
 			scr_text("* Why do I feel so light...?", "undyne", 13);
 			scr_text("* Don't you two recognize this place?", "friend");
 			scr_text("* You've both looked after it so nicely!", "friend");
@@ -185,8 +186,8 @@ function scr_game_text(_text_id)
 			scr_text("* Does it? How exciting!", "friend");
 
 			scr_text("* Gah...! Those are MY spears!!!", "undyne", 8);
-				// TODO: ATTACK 1 (spears close in like bars) plays before this line
 				scr_text_wait();
+				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "spears", 0);
 			scr_text("* I was just up there.|* Everyone was at the Festival!", "friend");
 			scr_text("* ...They had it without me?", "undyne", 13);
 			scr_text("* Someone else ran your strength tester.|* Everyone finally got a turn!", "friend");
@@ -197,9 +198,9 @@ function scr_game_text(_text_id)
 			scr_text("* She's wondering if you hate her.|* Isn't that funny?", "friend");
 			scr_text("* You leave her OUT of this!!!", "undyne", 8);
 
-			scr_text("* Stop this! She has nothing to do with this!", "asgore", 41);
-				// TODO: ATTACK 2 (hand presses down) plays before this line
-				scr_text_wait();
+		scr_text("* Stop this! She has nothing to do with this!", "asgore", 41);
+			scr_text_wait();
+			scr_set_var_on_page_delayed(obj_bunker_box, "cue", "hand", 0);
 			scr_text("* Oh, but she does!|* She got your old job!", "friend");
 			scr_text("* And everything that came with it.", "friend");
 			scr_text("* ...This place.", "asgore", 43);
@@ -211,7 +212,8 @@ function scr_game_text(_text_id)
 			scr_text("* Still so loud! Let's fix that.", "friend");
 
 			scr_text("* Undyne...!", "asgore", 41);
-				// TODO: ATTACK 3 (blue/orange tail) plays before this line. Undyne's soul dims, BOX CLOSES
+				scr_text_wait();
+				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "tail", 0);
 				scr_text_wait();
 			scr_text("* Please. You don't need to hurt us.", "asgore", 45);
 			scr_text("* You've already got us here...", "asgore", 44);

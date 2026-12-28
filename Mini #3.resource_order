@@ -292,6 +292,7 @@
     {"name":"obj_bouncy","order":8,"path":"objects/obj_bouncy/obj_bouncy.yy",},
     {"name":"obj_box_bullet_drawer","order":9,"path":"objects/obj_box_bullet_drawer/obj_box_bullet_drawer.yy",},
     {"name":"obj_box_red_flash","order":2,"path":"objects/obj_box_red_flash/obj_box_red_flash.yy",},
+    {"name":"obj_bunker_box","order":1,"path":"objects/obj_bunker_box/obj_bunker_box.yy",},
     {"name":"obj_cafetable","order":19,"path":"objects/obj_cafetable/obj_cafetable.yy",},
     {"name":"obj_carol","order":3,"path":"objects/obj_carol/obj_carol.yy",},
     {"name":"obj_case_skip","order":19,"path":"objects/obj_case_skip/obj_case_skip.yy",},

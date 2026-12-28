@@ -3,6 +3,8 @@ accept_key = keyboard_check_pressed(ord("Z")) || global.skip_mode;
 // Waiting before this page starts: no box, no typing
 if (page_wait[page] == -1)
 {
+    // the Bunker box is mid-attack: Z does nothing until it's finished
+    if (instance_exists(obj_bunker_box) && (obj_bunker_box.busy || obj_bunker_box.cue != "")) exit;
     if (accept_key) page_wait[page] = 0;   // Z brings the line in
     exit;
 }
