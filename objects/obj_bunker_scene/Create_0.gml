@@ -19,3 +19,5 @@ bars_col     = make_colour_rgb(90, 90, 100);
 bar_gap      = 26;
 
 dark_set = false;
+song_started = false;   // sng_bitroots starts once the room begins fading in
+

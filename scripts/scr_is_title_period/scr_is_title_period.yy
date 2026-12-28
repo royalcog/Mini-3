@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_is_title_period",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_is_title_period",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Dialogue/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

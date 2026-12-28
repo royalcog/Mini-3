@@ -26,7 +26,15 @@ else if (text_shown < string_length(text))
     {
         var _c  = string_char_at(text, _n);
         var _nx = string_char_at(text, _n + 1);
-        if ((_c == "." || _c == "?" || _c == "!") && (_nx == " " || _nx == "" || _nx == "\n")) text_pause = text_pause_time;
+        if (_punct == "." || _punct == "?" || _punct == "!") && (_is_closer || _check_char == _punct)
+		{
+		    // pauses on the last mark before the gap: the punctuation itself,
+		    // or the closing quote/bracket that follows it
+		    if (_at_gap && !scr_is_title_period(text[page], draw_char))
+		    {
+		        text_pause_timer = text_pause_time;
+		    }
+		}
         else if (_c == ",") text_pause = text_pause_time / 2;
 
     // someone talking in the panel: their voice blips while letters type out, the same way the textbox does it

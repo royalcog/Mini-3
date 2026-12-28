@@ -64,7 +64,7 @@ if text_pause_timer <= 0
 		{
 		    // pauses on the last mark before the gap: the punctuation itself,
 		    // or the closing quote/bracket that follows it
-		    if _at_gap
+		    if (_at_gap && !scr_is_title_period(text[page], draw_char))
 		    {
 		        text_pause_timer = text_pause_time;
 		    }

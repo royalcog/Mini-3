@@ -140,7 +140,7 @@ function _build_pause_events_from_layout() {
 		else if (ch == ":" && next_char == " ")
 			pause_events[array_length(pause_events)] = { idx: i, sec: pause_colon };
 
-		else if (ch == "." && is_boundary) {
+		else if (ch == "." && is_boundary && !scr_is_title_period(s, i)) {
 			var prev_char = (i > 1) ? string_char_at(s, i - 1) : "";
 			var _sec = (prev_char == ".") ? pause_ellipsis : pause_period;
 			pause_events[array_length(pause_events)] = { idx: i, sec: _sec };

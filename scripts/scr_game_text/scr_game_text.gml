@@ -62,8 +62,7 @@ function scr_game_text(_text_id)
 			scr_text("* Guess you weren't really crazy after all, huh?", "undyne", 11);
 			scr_text("* ...", "asgore", 48);
 			scr_text("* Sorry, Asgore.", "undyne", 17);
-			scr_text("* It's okay, Undyne, I just", "asgore", 46);
-				scr_text_interrupt();
+			scr_text("* It's okay, Undyne, I just...", "asgore", 46);
 		break;
 		
 		case "self_4":
@@ -107,10 +106,10 @@ function scr_game_text(_text_id)
 			scr_text("* Did you get a look at their face???", "undyne", 8);
 			scr_text("* I...", "asgore", 44);
 			scr_text("* It all happened so fast, but...", "asgore", 22);
-			scr_text("* Clearly it was someone strong enough to drag both you and me down here...", "asgore", 46);
+			scr_text("* Clearly it was someone strong enough to drag both you and I down here...", "asgore", 46);
 			scr_text("* You ever met anyone with that much strength?", "undyne", 10);
 			scr_text("* They could be an out-of-towner, Undyne.|* It is a possibility.", "asgore", 36);
-			scr_text("* Asgore, when's the last time someone from another town came to visit here?", "undyne", 12);
+			scr_text("* Asgore, when's the last time someone from another town came to visit us?", "undyne", 12);
 			scr_text("* Well, Susie came with her family from somewhere else...", "asgore", 32);
 			scr_text("* And I know Mr. Sans and his brother travelled to us as well...", "asgore", 32);
 			scr_text("* Asgore, it wasn't someone from town.", "undyne", 10);
@@ -174,6 +173,46 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_7":
+			scr_text("* Gh... what'd you do to me?", "undyne", 16);
+				// TODO: BOX OPENS with both souls
+				scr_text_wait();
+			scr_text("* Why do I feel so light...?", "undyne", 13);
+			scr_text("* Don't you two recognize this place?", "friend");
+			scr_text("* You've both looked after it so nicely!", "friend");
+			scr_text("* ...Undyne. Stay close to me.", "asgore", 43);
+			scr_text("* You know what happens when the CHIEF OF POLICE goes missing!?", "undyne", 8);
+			scr_text("* The whole town turns upside down!", "undyne", 11);
+			scr_text("* Does it? How exciting!", "friend");
+
+			scr_text("* Gah...! Those are MY spears!!!", "undyne", 8);
+				// TODO: ATTACK 1 (spears close in like bars) plays before this line
+				scr_text_wait();
+			scr_text("* I was just up there.|* Everyone was at the Festival!", "friend");
+			scr_text("* ...They had it without me?", "undyne", 13);
+			scr_text("* Someone else ran your strength tester.|* Everyone finally got a turn!", "friend");
+			scr_text("* So nobody even noticed I was gone...?", "undyne", 17);
+			scr_text("* Oh, somebody did! She's been calling you!", "friend");
+			scr_text("* That teacher you invited to church!", "friend");
+			scr_text("* ...Oh no. I never showed up.", "undyne", 17);
+			scr_text("* She's wondering if you hate her.|* Isn't that funny?", "friend");
+			scr_text("* You leave her OUT of this!!!", "undyne", 8);
+
+			scr_text("* Stop this! She has nothing to do with this!", "asgore", 41);
+				// TODO: ATTACK 2 (hand presses down) plays before this line
+				scr_text_wait();
+			scr_text("* Oh, but she does!|* She got your old job!", "friend");
+			scr_text("* And everything that came with it.", "friend");
+			scr_text("* ...This place.", "asgore", 43);
+			scr_text("* It's the only thing that ever made her nervous!", "friend");
+			scr_text("* HEY! Who told you that!?", "undyne", 8);
+			scr_text("* If you'd kept your badge, Asgore, she'd be at home right now!", "friend");
+			scr_text("* ...", "asgore", 48);
+			scr_text("* Don't listen to him, Asgore! I EARNED that badge!", "undyne", 11);
+			scr_text("* Still so loud! Let's fix that.", "friend");
+
+			scr_text("* Undyne...!", "asgore", 41);
+				// TODO: ATTACK 3 (blue/orange tail) plays before this line. Undyne's soul dims, BOX CLOSES
+				scr_text_wait();
 			scr_text("* Please. You don't need to hurt us.", "asgore", 45);
 			scr_text("* You've already got us here...", "asgore", 44);
 			scr_text("* Why waste your time punishing us further?", "asgore", 46);
@@ -191,14 +230,15 @@ function scr_game_text(_text_id)
 				scr_set_var_on_page_delayed(obj_bunker_friend, "alpha_target", 0, 10);
 				scr_set_var_on_page_delayed(obj_undyne, "fall_target", 0, 50);
 		break;
-		
+
 		case "self_8":
 			scr_text("* ...", "undyne", 16);
 			scr_text("* What now?", "undyne", 13);
 			scr_text("* It appears as if we need to sit and wait.", "asgore", 22);
 			scr_text("* For?", "undyne", 10);
 			scr_text("* Help...?", "asgore", 43);
-			scr_text("* Any escape plan will be foiled instantly, it seems.", "asgore", 20);
+			scr_text("* You heard him. They had the whole Festival without me.", "undyne", 14);
+			scr_text("* And any escape plan will be foiled instantly, it seems.", "asgore", 20);
 			scr_text("* ...", "undyne", 12);
 			scr_text("* That doesn't sound like the cop I know.", "undyne", 10);
 			scr_text("* Undyne, I haven't been in that position in", "asgore", 44);
@@ -219,14 +259,17 @@ function scr_game_text(_text_id)
 			scr_text("* But they'll", "asgore", 41);
 				scr_text_interrupt();
 			scr_text("* Who cares if they're listening in???", "undyne", 8);
-			scr_text("* They got us once, but they won't get us again.", "undyne", 11);
+			scr_text("* They got us good, but they won't get us again.", "undyne", 11);
 			scr_text("* And that's a cop's swear for you.", "undyne", 11);
+			scr_text("* Besides, I've got a phone call to return.", "undyne", 9);
 			scr_text("* ...", "asgore", 13);
 			scr_text("* You're right.", "asgore", 27);
 			scr_text("* Let's figure this out.", "asgore", 26);
 			scr_text("* NGAHHH!!!|* Heck yeah!!!", "undyne", 8);
+				// once the box closes: the song fades out, so it's silent for Asgore's monologue
+				scr_custom_call_after_textbox_delayed(function() { scr_scene_song_stop(1500); }, 1);
 		break;
-		
+
 		case "self_9":
 			scr_flashback_dark(true);   // fade to black + no portraits from here on
 			scr_text("* It was a beautiful day, wasn't it?", "asgore", 12);
@@ -235,7 +278,7 @@ function scr_game_text(_text_id)
 			scr_text("* Where did it all go so wrong?", "asgore", 21);
 			scr_text("* I've put so many people in danger...", "asgore", 22);
 			scr_text("* But who am I to dictate the fate of others?", "asgore", 44);
-			scr_text("* No one has crowned me king. I do not have the authority I think I have.", "asgore", 20);
+			scr_text("* I was only ever crowned king of a Festival. I do not have the authority I think I have.", "asgore", 20);
 			scr_text("* Someone up there must be playing a joke on me.", "asgore", 32);
 			scr_text("* Well. Whoever's watching...", "asgore", 25);
 			scr_text("* I will be a joke no longer.", "asgore", 27);

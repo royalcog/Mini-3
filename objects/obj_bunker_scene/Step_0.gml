@@ -10,3 +10,10 @@ if (!dark_set && instance_exists(obj_lighting))
     }
     dark_set = true;
 }
+
+// the song comes in with the room: starts the moment the black begins to lift
+if (!song_started && (!instance_exists(obj_cutscenefade) || obj_cutscenefade.fade_target == 0))
+{
+    scr_scene_song_start(sng_bitroots, 1700);   // the room's fade-in is about 1.7 seconds too
+    song_started = true;
+}

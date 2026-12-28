@@ -11,8 +11,8 @@
   "name":"obj_glitch_pockets",
   "overriddenProperties":[],
   "parent":{
-    "name":"Fades_and_Overlays",
-    "path":"folders/Objects/Special Cutscenes/Fades_and_Overlays.yy",
+    "name":"Fades and Overlays",
+    "path":"folders/Objects/Special Cutscenes/Fades and Overlays.yy",
   },
   "parentObjectId":null,
   "persistent":false,
