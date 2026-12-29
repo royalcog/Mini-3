@@ -26,16 +26,6 @@ if (tail_on)
     gpu_set_fog(false, c_black, 0, 0);
 }
 
-// the green ring around Undyne while her shield's up, like in Undertale
-if (shield_alpha > 0)
-{
-    draw_set_alpha(shield_alpha * 0.6);
-    draw_set_colour(shield_green);
-    draw_circle(half + und.x, half + und.y, shield_r, true);
-    draw_set_colour(c_white);
-    draw_set_alpha(1);
-}
-
 // souls: the red soul, upside down and white
 var _souls = [asg, und];
 for (var i = 0; i < 2; i++)
@@ -43,7 +33,7 @@ for (var i = 0; i < 2; i++)
     var _s = _souls[i];
     var _a = soul_alpha;
     if (_s.flash > 0 && (_s.flash div 4) % 2 == 0) _a *= 0.3;
-    gpu_set_fog(true, (_s == und && shield_on) ? shield_green : c_white, 0, 1);   // green while she's shielding
+    gpu_set_fog(true, c_white, 0, 1);
     draw_sprite_ext(spr_soul_red, 0, half + _s.x + random_range(-_s.tremble, _s.tremble), half + _s.y + random_range(-_s.tremble, _s.tremble), _s.size, -_s.size * _s.squash, 0, c_white, _a);
     gpu_set_fog(false, c_black, 0, 0);
 }

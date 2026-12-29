@@ -17,7 +17,7 @@ asg_col = make_colour_rgb(209, 156, 80);
 dmg_spears_und = 58;   dmg_spears_asg = 46;
 dmg_hand_und   = 83;   dmg_hand_asg   = 71;
 dmg_blue_und   = 104;
-dmg_block      = [38, 52, 77, 167];      // the four hits Undyne blocks for Asgore; the last one breaks her shield
+dmg_break_und  = 167;                     // when her shield breaks
 
 // --- state ---
 cue   = "";         // set by the textbox
@@ -55,7 +55,6 @@ break_shake  = 3.5;                  // how hard her soul shakes once the shield
 blue_hit     = false;                // has the blue sweep hit her yet
 shield_r     = 20;                   // how far the shield sits from her soul
 shield_blue  = make_colour_rgb(0, 90, 255);
-shield_green = make_colour_rgb(0, 192, 0);
 tail_rest = 10;                      // where the tail swings from (low on the right)
 tail_stop = 10;                      // where it meets the shield
 shield_on = false; shield_alpha = 0; shield_flash = 0; shield_ang = 0;

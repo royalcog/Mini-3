@@ -154,15 +154,14 @@ switch (mode)
             tail_ang  = lerp(tail_rest, tail_stop, power(min(t / swing_time[strike], 1), 2));
             if (t >= swing_time[strike])
             {
-                var _last = (strike == 3);
-                hurt(und, dmg_block[strike], _last ? 55 : 28, (strike % 2 == 0) ? 0 : 24);
                 audio_play_sound(snd_impact, 1, false);
-                und.x       -= _last ? 9 : 5;   // knocked back toward Asgore
                 shield_flash = 8;
-                if (_last)   // the shield breaks
+                if (strike == 3)   // the last one breaks it: the only one that hurts her
                 {
                     shield_on = false; shield_alpha = 0;
+                    hurt(und, dmg_break_und);
                     und.tremble = break_shake;   // only now does her soul start shaking
+                    und.x -= 9;                  // knocked back toward Asgore
                     audio_play_sound(snd_glassbreak, 1, false);
                     for (var i = 0; i < 9; i++)
                     {
