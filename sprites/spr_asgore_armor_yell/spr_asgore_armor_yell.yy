@@ -75,7 +75,7 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":22,
+    "xorigin":39,
     "yorigin":60,
   },
   "swatchColours":null,

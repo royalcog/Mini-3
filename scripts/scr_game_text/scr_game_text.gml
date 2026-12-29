@@ -174,13 +174,12 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_6":
-			with (obj_asgore) pose = "down";
+			with (obj_asgore) pose = "front";
 			with (obj_undyne) stand();
 			scr_text("* Who the HECK are you???", "undyne", 8);
 				scr_undyne_pose("yell");
 			scr_text("* No one truly important.|* To you, at least.", "friend");
 				scr_undyne_pose("grab");
-				scr_asgore_pose("mad_down");
 			scr_text("* But you can call me your friend.", "friend");
 			scr_text("* Were you the one that kidnapped us?", "undyne", 10);
 			scr_text("* Me? No no no, I do not partake in such levels of violence, friend.", "friend");
@@ -333,7 +332,7 @@ function scr_game_text(_text_id)
 				scr_undyne_pose("yell");
 			scr_text("* C'mon, Asgore. You're not as weak as you think you are.", "undyne", 9);
 				scr_undyne_pose("grab");
-				scr_asgore_pose("kneel");
+				scr_asgore_pose("kneel_up");
 			scr_text("* But they'll", "asgore", 41);
 				scr_text_interrupt();
 			scr_text("* Who cares if they're listening in???", "undyne", 8);
