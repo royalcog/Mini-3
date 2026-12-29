@@ -181,7 +181,7 @@ function scr_game_text(_text_id)
 			scr_text("* Why do I feel so light...?", "undyne", 13);
 			scr_text("* Don't you two recognize this place?", "friend");
 			scr_text("* You've both looked after it so nicely!", "friend");
-			scr_text("* ...Undyne. Stay close to me.", "asgore", 43);
+			scr_text("* ...Undyne. Be on your guard.", "asgore", 43);
 			scr_text("* You know what happens when the CHIEF OF POLICE goes missing!?", "undyne", 8);
 			scr_text("* The whole town turns upside down!", "undyne", 11);
 			scr_text("* Does it? How exciting!", "friend");

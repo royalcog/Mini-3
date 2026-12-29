@@ -211,6 +211,8 @@ else { asg.tx = asg.x; asg.ty = asg.y; }
 
 move_soul(und);
 move_soul(asg);
+if (shake > 0) shake--;
+
 // shield and its broken pieces
 if (shield_flash > 0) shield_flash--;
 shield_alpha = shield_on ? min(shield_alpha + 0.15, 1) : 0;
