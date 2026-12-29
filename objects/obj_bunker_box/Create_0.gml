@@ -51,7 +51,11 @@ tail_on  = false; tail_ang = 180; tail_col = c_aqua;
 strike       = 0;                    // which of the four hits we're on
 swing_time   = [26, 20, 15, 13];     // frames for each swing: they get faster
 rebound_time = [18, 14, 10, 24];     // frames for the tail to bounce back off the shield
-tremble_amt  = [1, 1.8, 2.8, 4];     // how hard her soul shakes after each one
+break_shake  = 3.5;                  // how hard her soul shakes once the shield's broken
+blue_hit     = false;                // has the blue sweep hit her yet
+shield_r     = 20;                   // how far the shield sits from her soul
+shield_blue  = make_colour_rgb(0, 90, 255);
+shield_green = make_colour_rgb(0, 192, 0);
 tail_rest = 10;                      // where the tail swings from (low on the right)
 tail_stop = 10;                      // where it meets the shield
 shield_on = false; shield_alpha = 0; shield_flash = 0; shield_ang = 0;
