@@ -40,5 +40,10 @@ else
         default:      sprite_index = spr_undyne_dw_down;                      break;
     }
     if (pose_t == 0 && (pose == "bang" || pose == "bang2")) audio_play_sound(snd_locker, 1, false, 0.5);   // PLACEHOLDER clang
+    if (pose == "bang" || pose == "bang2")
+    {
+        if (pose_t < 6)       shake_x = choose(-2, 2);
+        else if (pose_t == 6) shake_x = 0;
+    }
     pose_t++;
 }

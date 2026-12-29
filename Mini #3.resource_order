@@ -1440,6 +1440,7 @@
     {"name":"spr_undyne_dw_banging","order":2,"path":"sprites/spr_undyne_dw_banging/spr_undyne_dw_banging.yy",},
     {"name":"spr_undyne_dw_down","order":1,"path":"sprites/spr_undyne_dw_down/spr_undyne_dw_down.yy",},
     {"name":"spr_undyne_dw_grabbing","order":3,"path":"sprites/spr_undyne_dw_grabbing/spr_undyne_dw_grabbing.yy",},
+    {"name":"spr_undyne_dw_left","order":5,"path":"sprites/spr_undyne_dw_left/spr_undyne_dw_left.yy",},
     {"name":"spr_undyne_dw_walk_down","order":4,"path":"sprites/spr_undyne_dw_walk_down/spr_undyne_dw_walk_down.yy",},
     {"name":"spr_wall","order":1,"path":"sprites/spr_wall/spr_wall.yy",},
     {"name":"spr_warp_block","order":2,"path":"sprites/spr_warp_block/spr_warp_block.yy",},

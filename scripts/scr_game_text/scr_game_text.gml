@@ -23,13 +23,13 @@ function scr_game_text(_text_id)
 			scr_text("* Flowery...", "asgore", 12);
 			scr_text("* ...Kris...", "asgore", 13);
 			scr_text("* Kris! I need to-!", "asgore", 41);
-				scr_asgore_pose("mad");
+				scr_asgore_pose("yell");
 			scr_text("* But I can't... see anything...", "asgore", 43);
 				scr_asgore_pose("stand");
 		break;
 		
 		case "self_2":
-			with (obj_asgore) pose = "stand";
+			with (obj_asgore) pose = "front";
 			scr_text("* Can anyone... hear me?", "asgore", 44);
 			scr_text("* Someone? Anyone?", "asgore", 22);
 			scr_text("* ...", "asgore", 30);
@@ -64,7 +64,7 @@ function scr_game_text(_text_id)
 				scr_undyne_pose("down");
 			scr_text("* I've been here for a few days now.|* Or at least I think so.", "undyne", 14);
 			scr_text("* Kinda losing track of time down here.", "undyne", 15);
-			scr_text("* When were you taken?", "asgore", 26);
+			scr_text("* How did you...?", "asgore", 26);
 				scr_asgore_pose("stand");
 			scr_text("* Toriel called me in.|* Someone slashed the tires on her car.", "undyne", 13);
 			scr_text("* So I walked into the house to check it out, and then I just...", "undyne", 10);
@@ -117,11 +117,17 @@ function scr_game_text(_text_id)
 				scr_asgore_pose("shock");
 			scr_text("* Point is, SOMEONE's here.|* I just never catch them.", "undyne", 10);
 				scr_undyne_pose("grab");
+			scr_text("* So next time, I'm staying awake until they show up.", "undyne", 11);
+			scr_text("* And then?", "asgore", 47);
+				scr_asgore_pose("stand");
+			scr_text("* Then I'll have caught them!!!", "undyne", 8);
+				scr_undyne_pose("yell");
 		break;
 		
 		case "self_5":
 			with (obj_asgore) pose = "look_down";
 			with (obj_undyne) stand();
+			scr_text("* The danger these fountains bring...", "asgore", 44);
 			scr_text("* This must be why Flowery was so against me doing my research.", "asgore", 47);
 			scr_text("* Who's... Flowery?", "undyne", 17);
 			scr_text("* One of my... flowers.|* In my shop.", "asgore", 36);
@@ -173,7 +179,7 @@ function scr_game_text(_text_id)
 				scr_undyne_pose("yell");
 			scr_text("* No one truly important.|* To you, at least.", "friend");
 				scr_undyne_pose("grab");
-				scr_asgore_pose("mad");
+				scr_asgore_pose("mad_down");
 			scr_text("* But you can call me your friend.", "friend");
 			scr_text("* Were you the one that kidnapped us?", "undyne", 10);
 			scr_text("* Me? No no no, I do not partake in such levels of violence, friend.", "friend");
@@ -241,21 +247,22 @@ function scr_game_text(_text_id)
 			scr_text("* I was just up there.|* It was very busy, what with the Festival and all.", "friend");
 			scr_text("* ...They had it without me?", "undyne", 13);
 			scr_text("* Someone else ran your strength tester.|* Everyone finally got a turn!", "friend");
-			scr_text("* So nobody even noticed I was gone...?", "undyne", 17);
+			scr_text("* ...Nobody noticed?", "undyne", 17);
 			scr_text("* Oh, somebody did!|* That teacher you invited to church!", "friend");
 			scr_text("* She's been calling you many, many times.", "friend");
 			scr_text("* ...Crap.", "undyne", 17);
 			scr_text("* She's wondering if you hate her.|* Isn't that funny?", "friend");
-			scr_text("* You leave her OUT of this!!!", "undyne", 8);
+			scr_text("* Hey... HEY!!! Leave her out of this!!!", "undyne", 8);
 
-			scr_text("* Stop this! She has nothing to do with this!", "asgore", 41);
+			scr_text("* Stop! Undyne has nothing to do with this!", "asgore", 41);
+				scr_asgore_pose("mad_down");
 				scr_text_wait();
 				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "hand", 0);
 			scr_text("* Oh, but she does!|* She got your old job!", "friend");
-			scr_text("* And everything that came with it.", "friend");
+			scr_text("* And this place, too!", "friend");
 			scr_text("* ...This place.", "asgore", 43);
 				scr_asgore_pose("kneel");
-			scr_text("* It's the only thing that ever made her nervous!", "friend");
+			scr_text("* It always made her so nervous.", "friend");
 			scr_text("* HEY! Who told you that!?", "undyne", 8);
 			scr_text("* If you'd kept your badge, Asgore, she'd be at home right now!", "friend");
 			scr_text("* ...", "asgore", 48);
@@ -267,7 +274,7 @@ function scr_game_text(_text_id)
 				scr_asgore_pose("shock");
 				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "tail", 0);
 				scr_text_wait();
-			scr_text("* Please. You don't need to hurt us.", "asgore", 45);
+			scr_text("* Please.|* You don't need to hurt us.", "asgore", 45);
 				scr_asgore_pose("kneel");
 			scr_text("* You've already got us here...", "asgore", 44);
 			scr_text("* Why waste your time punishing us further?", "asgore", 46);
@@ -297,8 +304,7 @@ function scr_game_text(_text_id)
 				scr_asgore_pose("kneel_left");
 			scr_text("* For?", "undyne", 10);
 			scr_text("* Help...?", "asgore", 43);
-			scr_text("* You heard them. They had the whole Festival without me.", "undyne", 14);
-			scr_text("* And any escape plan will be foiled instantly, it seems.", "asgore", 20);
+			scr_text("* Any escape plan on our own will be foiled instantly, it seems.", "asgore", 20);
 				scr_asgore_pose("kneel_down_left");
 			scr_text("* ...", "undyne", 12);
 			scr_text("* That doesn't sound like the cop I know.", "undyne", 10);
@@ -333,7 +339,7 @@ function scr_game_text(_text_id)
 			scr_text("* They got us good, but they won't get us again.", "undyne", 11);
 				scr_undyne_pose("grab");
 			scr_text("* And that's a cop's swear for you.", "undyne", 11);
-			scr_text("* Besides, I've got a phone call to return.", "undyne", 9);
+			scr_text("* Besides... I gotta call somebody back.", "undyne", 9);
 				scr_undyne_pose("down");
 			scr_text("* ...", "asgore", 13);
 			scr_text("* You're right.", "asgore", 27);
@@ -361,7 +367,6 @@ function scr_game_text(_text_id)
 			scr_text("* It seems I have been talking to myself.", "asgore", 39);
 			scr_text("* Focus on the now, Asgore.", "asgore", 26);
 			// END
-		break;
 /*
 
 */
