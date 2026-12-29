@@ -1537,6 +1537,14 @@ function scr_option(_option, _link_id)
 function create_textbox(_text_id)
 {
 	draw_set_font(fnt_determination);
+
+    // anything the last textbox never got to (skipped with Z or F2) must not fire in this one
+    with (obj_cutscenehandler_midfightattacks)
+    {
+        sprite_queue         = [];
+        sprite_queue_delayed = [];
+    }
+
     with (instance_create_depth(0, 0, -10000, obj_textbox))
     {
         scr_game_text(_text_id);

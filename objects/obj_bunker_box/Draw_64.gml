@@ -68,3 +68,12 @@ if (hand_on)
     var _hy = _p.y + (hand_edge - hand_push - 52) * _k;
     draw_sprite_ext(spr_friend_hand_paper, 0, _p.x - 8 * _k, _hy, _k, _k, 17, c_white, 1);
 }
+
+// Asgore flashes white when he's hit (Undyne already does it herself)
+if (asg.flash > 34 && instance_exists(obj_asgore))
+{
+    var _g = scr_room_to_gui(obj_asgore.x, obj_asgore.y);
+    gpu_set_fog(true, c_white, 0, 1);
+    draw_sprite_ext(obj_asgore.sprite_index, obj_asgore.image_index, _g.x, _g.y, obj_asgore.image_xscale * _g.sx, obj_asgore.image_yscale * _g.sy, 0, c_white, 1);
+    gpu_set_fog(false, c_black, 0, 0);
+}

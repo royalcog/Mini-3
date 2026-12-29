@@ -173,6 +173,7 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_7":
+			with (obj_undyne) { hit_t = -1; shake_x = 0; fall = 1; fall_target = 1; light_target = 1; }
 			if (!instance_exists(obj_bunker_box)) instance_create_depth(0, 0, -6000, obj_bunker_box);
 			scr_text("* Gh... what'd you do to me?", "undyne", 16);
 				scr_text_wait();
@@ -194,7 +195,7 @@ function scr_game_text(_text_id)
 			scr_text("* So nobody even noticed I was gone...?", "undyne", 17);
 			scr_text("* Oh, somebody did! She's been calling you!", "friend");
 			scr_text("* That teacher you invited to church!", "friend");
-			scr_text("* ...Oh no. I never showed up.", "undyne", 17);
+			scr_text("* ...Crap.", "undyne", 17);
 			scr_text("* She's wondering if you hate her.|* Isn't that funny?", "friend");
 			scr_text("* You leave her OUT of this!!!", "undyne", 8);
 
@@ -208,11 +209,10 @@ function scr_game_text(_text_id)
 			scr_text("* HEY! Who told you that!?", "undyne", 8);
 			scr_text("* If you'd kept your badge, Asgore, she'd be at home right now!", "friend");
 			scr_text("* ...", "asgore", 48);
-			scr_text("* Don't listen to him, Asgore! I EARNED that badge!", "undyne", 11);
+			scr_text("* Don't listen to them, Asgore! I EARNED that badge!", "undyne", 11);
 			scr_text("* Still so loud! Let's fix that.", "friend");
 
 			scr_text("* Undyne...!", "asgore", 41);
-				scr_text_wait();
 				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "tail", 0);
 				scr_text_wait();
 			scr_text("* Please. You don't need to hurt us.", "asgore", 45);
@@ -234,12 +234,14 @@ function scr_game_text(_text_id)
 		break;
 
 		case "self_8":
+			with (obj_undyne) fall_target = 0;
+			with (obj_bunker_friend) alpha_target = 0;
 			scr_text("* ...", "undyne", 16);
 			scr_text("* What now?", "undyne", 13);
 			scr_text("* It appears as if we need to sit and wait.", "asgore", 22);
 			scr_text("* For?", "undyne", 10);
 			scr_text("* Help...?", "asgore", 43);
-			scr_text("* You heard him. They had the whole Festival without me.", "undyne", 14);
+			scr_text("* You heard them. They had the whole Festival without me.", "undyne", 14);
 			scr_text("* And any escape plan will be foiled instantly, it seems.", "asgore", 20);
 			scr_text("* ...", "undyne", 12);
 			scr_text("* That doesn't sound like the cop I know.", "undyne", 10);

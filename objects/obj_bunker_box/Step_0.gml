@@ -45,7 +45,7 @@ switch (mode)
         else if (stage == 2)   // nowhere left
         {
             und.tx = random_range(-3, 3);
-            if (t >= 35) { spear_in = half + 2; hurt(und); hurt(asg); next_stage(); }
+			if (t >= 35) { spear_in = half + 2; hurt(und, dmg_spears_und); hurt(asg, dmg_spears_asg); next_stage(); }
         }
         else if (stage == 3)
         {
@@ -85,7 +85,7 @@ switch (mode)
                 hand_edge = half - 9;
                 und.squash = 0.45; asg.squash = 0.45;
                 audio_play_sound(snd_impact, 1, false);
-                hurt(und); hurt(asg);
+                hurt(und, dmg_hand_und); hurt(asg, dmg_hand_asg);
                 next_stage();
             }
         }
@@ -125,7 +125,7 @@ switch (mode)
             var _a = point_direction(0, half + 34, und.x, und.y);
             if (und.dim == 1 && tail_ang <= _a)
             {
-                hurt(und);
+                hurt(und, dmg_blue_und);
                 und.dim = 0.6;
                 und.tx = und.x; und.ty = half * 0.45; und.rate = 0.05;
             }
@@ -144,8 +144,8 @@ switch (mode)
             tail_ang = lerp(25, 180, power(min(t / tail_time, 1), 1.6));
             var _au = point_direction(0, half + 34, und.x, und.y);
             var _aa = point_direction(0, half + 34, asg.x, asg.y);
-            if (und.dim > 0.25 && tail_ang >= _au) { hurt(und); und.dim = 0.25; und.ty = half; und.rate = 0.03; }
-            if (asg.dim == 1 && tail_ang >= _aa) { hurt(asg); asg.dim = 0.8; }
+            if (und.dim > 0.25 && tail_ang >= _au) { hurt(und, dmg_orange_und); und.dim = 0.25; und.ty = half; und.rate = 0.03; }
+			if (asg.dim == 1 && tail_ang >= _aa) { hurt(asg, dmg_orange_asg); asg.dim = 0.8; }
             if (t >= tail_time) { tail_on = false; next_stage(); }
         }
         else if (stage == 4)   // a quiet beat, then the box closes
@@ -173,3 +173,7 @@ else { asg.tx = asg.x; asg.ty = asg.y; }
 move_soul(und);
 move_soul(asg);
 if (shake > 0) shake--;
+
+// the two of them shake when they're hit
+if (instance_exists(obj_asgore)) obj_asgore.x = obj_asgore.xstart + ((asg.flash > 26) ? choose(-3, 3) : 0);
+if (instance_exists(obj_undyne)) obj_undyne.shake_x = (und.flash > 26) ? choose(-3, 3) : 0;

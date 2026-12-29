@@ -11,6 +11,14 @@ spear_speed = 0.42; // how fast the spears close in
 hand_speed  = 0.85; // how fast the hand comes down
 tail_time   = 80;   // frames for one sweep of the tail
 
+// --- damage (just for show, nobody has real HP here) ---
+und_col = make_colour_rgb(1, 232, 220);    // same as their dialogue text
+asg_col = make_colour_rgb(209, 156, 80);
+dmg_spears_und = 58;   dmg_spears_asg = 46;
+dmg_hand_und   = 83;   dmg_hand_asg   = 71;
+dmg_blue_und   = 104;
+dmg_orange_und = 167;  dmg_orange_asg = 92;
+
 // --- state ---
 cue   = "";         // set by the textbox
 mode  = "hidden";
@@ -53,14 +61,25 @@ finish = function()
     busy  = false;
 };
 
-hurt = function(_soul)
+hurt = function(_soul, _amount)
 {
     _soul.flash = 40;
     shake = 14;
     audio_play_sound(snd_damagetaken, 1, false);
-    if (_soul == und && instance_exists(obj_undyne)) obj_undyne.flash = obj_undyne.flash_len;   // she flashes on the floor too
-};
 
+    // the number pops up over the real person, in their own text colour
+    var _num = noone;
+    if (_soul == und && instance_exists(obj_undyne))
+    {
+        obj_undyne.flash = obj_undyne.flash_len;
+        _num = scr_trigger_damage_popup(obj_undyne, _amount, und_col, und_col, 61, 30, noone);
+    }
+    if (_soul == asg && instance_exists(obj_asgore))
+    {
+        _num = scr_trigger_damage_popup(obj_asgore, _amount, asg_col, asg_col, 0, -135, noone);
+    }
+    if (_num != noone) _num.life = 55;   // stays up a bit longer than usual
+};
 move_soul = function(_soul)
 {
     _soul.x = lerp(_soul.x, _soul.tx, _soul.rate);

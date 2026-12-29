@@ -203,7 +203,8 @@ if accept_key
 
 // Eram's lines: typing, pauses, blips and Z all ran above, the TV draws the text.
 // Also stop here if this textbox was just closed, so it never draws a final frame.
-if (!instance_exists(id) || on_tv[page]) exit;
+// ...or if we just flipped to a line that's waiting (scr_text_wait), so its box never flashes for a frame.
+if (!instance_exists(id) || on_tv[page] || page_wait[page] != 0) exit;
 
 // Offscreen speaker: soundwave arcs pulsing in from the side of the screen
 if (offscreen_side[page] != 0)
