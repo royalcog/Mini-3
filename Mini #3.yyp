@@ -881,6 +881,7 @@
     {"id":{"name":"spr_asgore_armor_kneel_left","path":"sprites/spr_asgore_armor_kneel_left/spr_asgore_armor_kneel_left.yy",},},
     {"id":{"name":"spr_asgore_armor_kneel_mad_lookdown_left","path":"sprites/spr_asgore_armor_kneel_mad_lookdown_left/spr_asgore_armor_kneel_mad_lookdown_left.yy",},},
     {"id":{"name":"spr_asgore_armor_kneel_mad_lookdown_right","path":"sprites/spr_asgore_armor_kneel_mad_lookdown_right/spr_asgore_armor_kneel_mad_lookdown_right.yy",},},
+    {"id":{"name":"spr_asgore_armor_kneel_right_up","path":"sprites/spr_asgore_armor_kneel_right_up/spr_asgore_armor_kneel_right_up.yy",},},
     {"id":{"name":"spr_asgore_armor_kneel_right","path":"sprites/spr_asgore_armor_kneel_right/spr_asgore_armor_kneel_right.yy",},},
     {"id":{"name":"spr_asgore_armor_shock_right","path":"sprites/spr_asgore_armor_shock_right/spr_asgore_armor_shock_right.yy",},},
     {"id":{"name":"spr_asgore_armor_up_expressions","path":"sprites/spr_asgore_armor_up_expressions/spr_asgore_armor_up_expressions.yy",},},

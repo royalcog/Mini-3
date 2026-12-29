@@ -11,9 +11,10 @@ switch (pose)
     case "kneel_down":      sprite_index = spr_asgore_armor_kneel_mad_lookdown_right;     break;
     case "kneel_left":      sprite_index = spr_asgore_armor_kneel_left;                   break;
     case "kneel_down_left": sprite_index = spr_asgore_armor_kneel_mad_lookdown_left;      break;
+	case "kneel_up":        sprite_index = spr_asgore_armor_kneel_right_up;			      break;
 	case "mad_down":        sprite_index = spr_asgore_armor_walk_down_mad;				  break;
-	case "yell":      sprite_index = spr_asgore_armor_yell;                             break;
-    case "front":     sprite_index = spr_asgore_armor_walk_down;                        break;
+	case "yell":			sprite_index = spr_asgore_armor_yell;                         break;
+    case "front":			sprite_index = spr_asgore_armor_walk_down;                    break;
 }
 
 depth = -bbox_bottom;

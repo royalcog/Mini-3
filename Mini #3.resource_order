@@ -709,6 +709,7 @@
     {"name":"spr_asgore_armor_kneel_left","order":10,"path":"sprites/spr_asgore_armor_kneel_left/spr_asgore_armor_kneel_left.yy",},
     {"name":"spr_asgore_armor_kneel_mad_lookdown_left","order":11,"path":"sprites/spr_asgore_armor_kneel_mad_lookdown_left/spr_asgore_armor_kneel_mad_lookdown_left.yy",},
     {"name":"spr_asgore_armor_kneel_mad_lookdown_right","order":13,"path":"sprites/spr_asgore_armor_kneel_mad_lookdown_right/spr_asgore_armor_kneel_mad_lookdown_right.yy",},
+    {"name":"spr_asgore_armor_kneel_right_up","order":15,"path":"sprites/spr_asgore_armor_kneel_right_up/spr_asgore_armor_kneel_right_up.yy",},
     {"name":"spr_asgore_armor_kneel_right","order":14,"path":"sprites/spr_asgore_armor_kneel_right/spr_asgore_armor_kneel_right.yy",},
     {"name":"spr_asgore_armor_shock_right","order":12,"path":"sprites/spr_asgore_armor_shock_right/spr_asgore_armor_shock_right.yy",},
     {"name":"spr_asgore_armor_up_expressions","order":7,"path":"sprites/spr_asgore_armor_up_expressions/spr_asgore_armor_up_expressions.yy",},

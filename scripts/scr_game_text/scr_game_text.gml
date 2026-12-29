@@ -61,7 +61,7 @@ function scr_game_text(_text_id)
 			scr_text("* I swear, when I get my hands on them, I'll", "asgore", 31);
 				scr_text_interrupt();
 			scr_text("* Don't get your hopes up, Asgore.", "undyne", 13);
-				scr_undyne_pose("down");
+				scr_undyne_pose("left");
 			scr_text("* I've been here for a few days now.|* Or at least I think so.", "undyne", 14);
 			scr_text("* Kinda losing track of time down here.", "undyne", 15);
 			scr_text("* How did you...?", "asgore", 26);
@@ -78,7 +78,7 @@ function scr_game_text(_text_id)
 			scr_text("* ...", "asgore", 48);
 				scr_asgore_pose("look_down");
 			scr_text("* Sorry, Asgore.", "undyne", 17);
-				scr_undyne_pose("down");
+				scr_undyne_pose("left");
 			scr_text("* It's okay, Undyne, I just...", "asgore", 46);
 		break;
 		
@@ -111,6 +111,7 @@ function scr_game_text(_text_id)
 			scr_text("* Meals just keep showing up in my cell with no one around.", "undyne", 17);
 			scr_text("* ...are they at least good meals?", "asgore", 33);
 			scr_text("* Asgore.", "undyne", 12);
+				scr_undyne_pose("left");
 			scr_text("* I'm only asking.", "asgore", 34);
 			scr_text("* ...it's mostly bread.", "undyne", 16);
 			scr_text("* Oh dear.", "asgore", 19);
@@ -151,7 +152,7 @@ function scr_game_text(_text_id)
 			scr_text("* You ever met anyone with that much strength?", "undyne", 10);
 			scr_text("* They could be an out-of-towner, Undyne.|* It is a possibility.", "asgore", 36);
 			scr_text("* Asgore, when's the last time someone from another town came to visit us?", "undyne", 12);
-				scr_undyne_pose("down");
+				scr_undyne_pose("left");
 			scr_text("* Well, Susie came with her family from somewhere else...", "asgore", 32);
 			scr_text("* And I know Mr. Sans and his brother travelled to us as well...", "asgore", 32);
 			scr_text("* Asgore, it wasn't someone from town.", "undyne", 10);
@@ -173,7 +174,7 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_6":
-			with (obj_asgore) pose = "mad_down";
+			with (obj_asgore) pose = "down";
 			with (obj_undyne) stand();
 			scr_text("* Who the HECK are you???", "undyne", 8);
 				scr_undyne_pose("yell");
@@ -255,7 +256,7 @@ function scr_game_text(_text_id)
 			scr_text("* Hey... HEY!!! Leave her out of this!!!", "undyne", 8);
 
 			scr_text("* Stop! Undyne has nothing to do with this!", "asgore", 41);
-				scr_asgore_pose("mad_down");
+				scr_asgore_pose("front");
 				scr_text_wait();
 				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "hand", 0);
 			scr_text("* Oh, but she does!|* She got your old job!", "friend");
@@ -275,7 +276,7 @@ function scr_game_text(_text_id)
 				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "tail", 0);
 				scr_text_wait();
 			scr_text("* Please.|* You don't need to hurt us.", "asgore", 45);
-				scr_asgore_pose("kneel");
+				scr_asgore_pose("kneel_down");
 			scr_text("* You've already got us here...", "asgore", 44);
 			scr_text("* Why waste your time punishing us further?", "asgore", 46);
 			scr_text("* A waste? Of MY time?", "friend");
@@ -312,6 +313,7 @@ function scr_game_text(_text_id)
 				scr_asgore_pose("kneel_left");
 				scr_text_interrupt();
 			scr_text("* I know, Asgore, but...", "undyne", 13);
+				scr_undyne_pose("left");
 			scr_text("* Remember when I was a kid? When I tried to fight you?", "undyne", 17);
 				scr_asgore_pose("kneel");
 			scr_text("* I couldn't land a single hit. Kept falling flat on my face.", "undyne", 15);

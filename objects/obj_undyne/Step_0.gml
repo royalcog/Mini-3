@@ -37,6 +37,7 @@ else
         case "yell":  sprite_index = spr_undyne_dw_grabbing; image_index = 1; break;   // same, shouting
         case "bang":  sprite_index = spr_undyne_dw_banging;                   break;   // hits the bars
         case "bang2": sprite_index = spr_undyne_dw_banging;  image_index = 1; break;   // hits them again
+		case "left":  sprite_index = spr_undyne_dw_left;                      break;   // looking at Asgore
         default:      sprite_index = spr_undyne_dw_down;                      break;
     }
     if (pose_t == 0 && (pose == "bang" || pose == "bang2")) audio_play_sound(snd_locker, 1, false, 0.5);   // PLACEHOLDER clang
