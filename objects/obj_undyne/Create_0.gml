@@ -45,9 +45,6 @@ fall_speed  = 0.06;  // ~16 frames to fall
 pose      = "down";
 pose_prev = "down";
 pose_t    = 0;
-yell_len  = 48;    // frames she shouts for before going back to "grab"
-bang_num  = 3;     // how many times she hits the bars
-bang_gap  = 14;    // frames between hits
 
 // she starts at the back of the cell. Set walk_in to true and she walks up to the bars
 walk_back  = 24;

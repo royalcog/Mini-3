@@ -1,7 +1,8 @@
 event_inherited();   // obj_light_source's defaults
 
 // Mini-3: Asgore in his cell in the Bunker, just coming to
-sprite_index = spr_asgore_armor_walk_right_look_down;   // PLACEHOLDER: royal outfit, standing, head down
+sprite_index = spr_asgore_armor_kneel_mad_lookdown_right;   // on his knees, just coming to
+pose = "kneel_down";   // set from the dialogue with scr_asgore_pose (see Step for the list)
 image_speed  = 0;
 image_index  = 0;
 image_xscale = 2;
@@ -19,9 +20,9 @@ light_strength = 1;
 exc_t   = 0;    // frames left on the "!"
 exc_len = 60;   // how long it stays up (60 = 1 second)
 
-/// surprise([new_sprite]): "!" over his head, optionally swapping his sprite at the same moment
-surprise = function(_spr = noone)
+/// surprise([new_pose]): "!" over his head, optionally changing his pose at the same moment
+surprise = function(_pose = "")
 {
-    if (_spr != noone) { sprite_index = _spr; image_index = 0; }
+    if (_pose != "") pose = _pose;
     exc_t = exc_len;
 };

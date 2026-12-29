@@ -30,28 +30,15 @@ if (walk_in && walk_back > 0)   // walking up to the bars
 }
 else
 {
+    image_index = 0;
     switch (pose)
     {
-        case "grab":
-            sprite_index = spr_undyne_dw_grabbing;
-            image_index  = 0;
-        break;
-
-        case "yell":
-            sprite_index = spr_undyne_dw_grabbing;
-            image_index  = (pose_t < yell_len) ? 1 - (pose_t div 8) % 2 : 0;
-        break;
-
-        case "bang":
-            sprite_index = spr_undyne_dw_banging;
-            image_index  = (pose_t < bang_num * bang_gap && pose_t % bang_gap < 6) ? 1 : 0;
-            if (pose_t < bang_num * bang_gap && pose_t % bang_gap == 0) audio_play_sound(snd_locker, 1, false, 0.5);   // PLACEHOLDER clang
-        break;
-
-        default:
-            sprite_index = spr_undyne_dw_down;
-            image_index  = 0;
-        break;
+        case "grab":  sprite_index = spr_undyne_dw_grabbing;                  break;   // hands on the bars
+        case "yell":  sprite_index = spr_undyne_dw_grabbing; image_index = 1; break;   // same, shouting
+        case "bang":  sprite_index = spr_undyne_dw_banging;                   break;   // hits the bars
+        case "bang2": sprite_index = spr_undyne_dw_banging;  image_index = 1; break;   // hits them again
+        default:      sprite_index = spr_undyne_dw_down;                      break;
     }
+    if (pose_t == 0 && (pose == "bang" || pose == "bang2")) audio_play_sound(snd_locker, 1, false, 0.5);   // PLACEHOLDER clang
     pose_t++;
 }

@@ -1304,6 +1304,12 @@ function scr_undyne_pose(_pose, _delay = 0)
     scr_set_var_on_page_delayed(obj_undyne, "pose", _pose, _delay);
 }
 
+/// @desc Asgore changes pose on this line: "stand", "mad", "look_down", "shock", "kneel", "kneel_down", "kneel_left" or "kneel_down_left"
+function scr_asgore_pose(_pose, _delay = 0)
+{
+    scr_set_var_on_page_delayed(obj_asgore, "pose", _pose, _delay);
+}
+
 /// @param text
 /// @param [character]
 /// @param [index]
