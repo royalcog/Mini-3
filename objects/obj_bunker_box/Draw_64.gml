@@ -1,6 +1,6 @@
 if (mode == "hidden") exit;
 
-var _sh = (shake > 0) ? choose(-2, 2) : 0;
+var _sh = (shake > 0) ? choose(-1, 1) : 0;
 var _p  = scr_room_to_gui(cx + _sh, cy);
 var _k  = _p.sx;
 
@@ -33,9 +33,32 @@ for (var i = 0; i < 2; i++)
     var _s = _souls[i];
     var _a = soul_alpha;
     if (_s.flash > 0 && (_s.flash div 4) % 2 == 0) _a *= 0.3;
-    gpu_set_fog(true, merge_colour(c_black, c_white, _s.dim), 0, 1);
-    draw_sprite_ext(spr_soul_red, 0, half + _s.x, half + _s.y, _s.size, -_s.size * _s.squash, 0, c_white, _a);
+    gpu_set_fog(true, c_white, 0, 1);
+    draw_sprite_ext(spr_soul_red, 0, half + _s.x + random_range(-_s.tremble, _s.tremble), half + _s.y + random_range(-_s.tremble, _s.tremble), _s.size, -_s.size * _s.squash, 0, c_white, _a);
     gpu_set_fog(false, c_black, 0, 0);
+}
+
+// Undyne's shield, between her and the tail
+if (shield_alpha > 0)
+{
+    var _mx = half + und.x + lengthdir_x(18, shield_ang);
+    var _my = half + und.y + lengthdir_y(18, shield_ang);
+    var _ox = lengthdir_x(17, shield_ang + 90);
+    var _oy = lengthdir_y(17, shield_ang + 90);
+    draw_set_alpha(shield_alpha);
+    draw_set_colour(shield_flash > 0 ? c_white : c_aqua);
+    draw_line_width(_mx - _ox, _my - _oy, _mx + _ox, _my + _oy, 5);
+    draw_set_colour(c_white);
+    draw_set_alpha(1);
+}
+for (var i = 0; i < array_length(shards); i++)
+{
+    var _c = shards[i];
+    draw_set_alpha(_c.a);
+    draw_set_colour(c_aqua);
+    draw_rectangle(half + _c.x - 2, half + _c.y - 2, half + _c.x + 2, half + _c.y + 2, false);
+    draw_set_colour(c_white);
+    draw_set_alpha(1);
 }
 
 // spears
@@ -65,8 +88,9 @@ draw_surface_ext(surf, _p.x - half * _k, _p.y - half * _k, _k, _k, 0, c_white, 1
 // the hand comes from above the screen, so it isn't kept inside the box
 if (hand_on)
 {
-    var _hy = _p.y + (hand_edge - hand_push - 52) * _k;
-    draw_sprite_ext(spr_friend_hand_paper, 0, _p.x - 8 * _k, _hy, _k, _k, 17, c_white, 1);
+    var _hs = 1.8;   // size of the fist
+    var _hy = _p.y + (hand_edge - hand_push - 112) * _k;
+    draw_sprite_ext(spr_friend_hand_rock, 0, _p.x - 4 * _k, _hy, _hs * _k, _hs * _k, 285, c_white, 1);
 }
 
 // Asgore flashes white when he's hit (Undyne already does it herself)

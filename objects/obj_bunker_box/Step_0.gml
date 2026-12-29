@@ -118,39 +118,78 @@ switch (mode)
             undyne_dart(14, 0.55);   // she won't hold still
             if (t >= 70) { audio_play_sound(snd_heavyswing, 1, false); next_stage(); }
         }
-        else if (stage == 1)   // blue sweep: passes through Asgore, hits Undyne
+        else if (stage == 1)   // blue sweep: passes through Asgore (he's still), hits Undyne (she isn't)
         {
-            if (und.dim == 1) undyne_dart(14, 0.55);
+            if (und.tremble == 0) undyne_dart(14, 0.55);
             tail_ang = lerp(155, 0, power(min(t / tail_time, 1), 1.6));
             var _a = point_direction(0, half + 34, und.x, und.y);
-            if (und.dim == 1 && tail_ang <= _a)
+            if (und.tremble == 0 && tail_ang <= _a)
             {
                 hurt(und, dmg_blue_und);
-                und.dim = 0.6;
-                und.tx = und.x; und.ty = half * 0.45; und.rate = 0.05;
+                und.tremble = 0.3;
+                und.tx = und.x; und.ty = und.y;
             }
             if (t >= tail_time) next_stage();
         }
-        else if (stage == 2)   // she stops moving, Asgore goes to her, and it turns orange
+        else if (stage == 2)   // it turns orange, which hits whoever's still: Undyne gets in front of Asgore
         {
-            follow = true; asg.rate = 0.05;
-            if (t == 60) { tail_col = c_orange; audio_play_sound(snd_smallswing, 1, false); }
-            if (t > 60)  tail_ang = lerp(tail_ang, 25 + 3 * dsin(t * 12), 0.1);
-            if (t >= 125) { audio_play_sound(snd_heavyswing, 1, false); next_stage(); }
+            if (t == 20) { tail_col = c_orange; tail_ang = 0; audio_play_sound(snd_smallswing, 1, false); }
+            if (t > 20)  tail_ang = lerp(tail_ang, tail_rest + 15 + 3 * dsin(t * 12), 0.15);
+            if (t >= 34) { und.tx = asg.x + 26; und.ty = asg.y - 4; und.rate = 0.25; }
+            if (t == 48) { shield_on = true; shield_flash = 8; audio_play_sound(snd_spear_appear, 1, false); }
+            if (t >= 75)
+            {
+                strike = 0;
+                tail_rest = tail_ang;
+                audio_play_sound(snd_heavyswing, 1, false);
+                next_stage();
+            }
         }
-        else if (stage == 3)   // orange sweep: neither of them is moving
+        else if (stage == 3)   // swings into the shield...
         {
-            follow = false;
-            tail_ang = lerp(25, 180, power(min(t / tail_time, 1), 1.6));
-            var _au = point_direction(0, half + 34, und.x, und.y);
-            var _aa = point_direction(0, half + 34, asg.x, asg.y);
-            if (und.dim > 0.25 && tail_ang >= _au) { hurt(und, dmg_orange_und); und.dim = 0.25; und.ty = half; und.rate = 0.03; }
-			if (asg.dim == 1 && tail_ang >= _aa) { hurt(asg, dmg_orange_asg); asg.dim = 0.8; }
-            if (t >= tail_time) { tail_on = false; next_stage(); }
+            // the angle where the tail's edge touches the shield
+            tail_stop = point_direction(0, half + 34, und.x, und.y) - radtodeg(28 / point_distance(0, half + 34, und.x, und.y));
+            tail_ang  = lerp(tail_rest, tail_stop, power(min(t / swing_time[strike], 1), 2));
+            if (t >= swing_time[strike])
+            {
+                var _last = (strike == 3);
+                hurt(und, dmg_block[strike], _last ? 55 : 28, (strike % 2 == 0) ? 0 : 24);
+                audio_play_sound(snd_impact, 1, false);
+                und.tremble  = tremble_amt[strike];
+                und.x       -= _last ? 9 : 5;   // knocked back toward Asgore
+                shield_flash = 8;
+                if (_last)   // the shield breaks
+                {
+                    shield_on = false; shield_alpha = 0;
+                    audio_play_sound(snd_glassbreak, 1, false);
+                    for (var i = 0; i < 9; i++)
+                    {
+                        array_push(shards, { x: und.x + 20, y: und.y + random_range(-16, 16), vx: random_range(-1.5, 3.5), vy: random_range(-3.5, 1), a: 1 });
+                    }
+                }
+                next_stage();
+            }
         }
-        else if (stage == 4)   // a quiet beat, then the box closes
+        else if (stage == 4)   // ...and bounces off it
         {
-            if (t > 70) soul_alpha = max(soul_alpha - 0.04, 0);
+            var _back = (strike == 3) ? 0 : 10;
+            tail_ang = lerp(tail_stop, _back, 1 - sqr(1 - min(t / rebound_time[strike], 1)));
+            if (t >= rebound_time[strike])
+            {
+                if (strike == 3) { tail_on = false; next_stage(); }
+                else
+                {
+                    strike++;
+                    tail_rest = _back;
+                    stage = 3; t = 0;
+                    audio_play_sound(snd_heavyswing, 1, false);
+                }
+            }
+        }
+        else if (stage == 5)   // Asgore moves up to her while her soul keeps shaking, then the box closes
+        {
+            follow = true; off_x = -20; off_y = 3; asg.rate = 0.05;
+            if (t > 85) soul_alpha = max(soul_alpha - 0.04, 0);
             if (soul_alpha <= 0) frame -= 0.5;
             if (frame <= 0) { busy = false; instance_destroy(); exit; }
         }
@@ -172,7 +211,16 @@ else { asg.tx = asg.x; asg.ty = asg.y; }
 
 move_soul(und);
 move_soul(asg);
-if (shake > 0) shake--;
+// shield and its broken pieces
+if (shield_flash > 0) shield_flash--;
+shield_alpha = shield_on ? min(shield_alpha + 0.15, 1) : 0;
+if (shield_on) shield_ang = point_direction(0, half + 34, und.x, und.y) - 90;   // faces the way the tail comes from
+for (var i = array_length(shards) - 1; i >= 0; i--)
+{
+    var _sh = shards[i];
+    _sh.x += _sh.vx; _sh.y += _sh.vy; _sh.vy += 0.18; _sh.a -= 0.03;
+    if (_sh.a <= 0) array_delete(shards, i, 1);
+}
 
 // the two of them shake when they're hit
 if (instance_exists(obj_asgore)) obj_asgore.x = obj_asgore.xstart + ((asg.flash > 26) ? choose(-3, 3) : 0);

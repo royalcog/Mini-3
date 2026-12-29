@@ -9,7 +9,7 @@ cy = 125;
 box_scale   = 0.68;
 spear_speed = 0.42; // how fast the spears close in
 hand_speed  = 0.85; // how fast the hand comes down
-tail_time   = 80;   // frames for one sweep of the tail
+tail_time   = 34;   // frames for the first (blue) sweep of the tail
 
 // --- damage (just for show, nobody has real HP here) ---
 und_col = make_colour_rgb(1, 232, 220);    // same as their dialogue text
@@ -17,7 +17,7 @@ asg_col = make_colour_rgb(209, 156, 80);
 dmg_spears_und = 58;   dmg_spears_asg = 46;
 dmg_hand_und   = 83;   dmg_hand_asg   = 71;
 dmg_blue_und   = 104;
-dmg_orange_und = 167;  dmg_orange_asg = 92;
+dmg_block      = [38, 52, 77, 167];      // the four hits Undyne blocks for Asgore; the last one breaks her shield
 
 // --- state ---
 cue   = "";         // set by the textbox
@@ -32,8 +32,8 @@ surf  = -1;
 shake = 0;
 
 // souls: positions are measured from the middle of the box
-und = { x:  26, y: -6, tx:  26, ty: -6, rate: 0.08,  size: 1,    dim: 1, squash: 1, flash: 0 };
-asg = { x: -26, y:  6, tx: -26, ty:  6, rate: 0.025, size: 1.25, dim: 1, squash: 1, flash: 0 };
+und = { x:  26, y: -6, tx:  26, ty: -6, rate: 0.08,  size: 1,    tremble: 0, squash: 1, flash: 0 };
+asg = { x: -26, y:  6, tx: -26, ty:  6, rate: 0.025, size: 1.25, tremble: 0, squash: 1, flash: 0 };
 soul_alpha = 0;
 off_x = -10;        // where Asgore tries to stay, next to Undyne
 off_y = 20;
@@ -46,6 +46,16 @@ lim_l = -half; lim_r = half; lim_t = -half; lim_b = half;
 spear_in = 0; spear_push = 0; spear_alpha = 0;
 hand_on  = false; hand_edge = -half; hand_push = 0;
 tail_on  = false; tail_ang = 180; tail_col = c_aqua;
+
+// Undyne's shield (attack 3)
+strike       = 0;                    // which of the four hits we're on
+swing_time   = [26, 20, 15, 13];     // frames for each swing: they get faster
+rebound_time = [18, 14, 10, 24];     // frames for the tail to bounce back off the shield
+tremble_amt  = [1, 1.8, 2.8, 4];     // how hard her soul shakes after each one
+tail_rest = 10;                      // where the tail swings from (low on the right)
+tail_stop = 10;                      // where it meets the shield
+shield_on = false; shield_alpha = 0; shield_flash = 0; shield_ang = 0;
+shards = [];
 
 next_stage = function()
 {
@@ -61,10 +71,10 @@ finish = function()
     busy  = false;
 };
 
-hurt = function(_soul, _amount)
+hurt = function(_soul, _amount, _life = 55, _nudge = 0)
 {
     _soul.flash = 40;
-    shake = 14;
+    shake = (mode == "tail") ? 0 : 4;   // tiny bump on the box, none at all in attack 3
     audio_play_sound(snd_damagetaken, 1, false);
 
     // the number pops up over the real person, in their own text colour
@@ -78,7 +88,7 @@ hurt = function(_soul, _amount)
     {
         _num = scr_trigger_damage_popup(obj_asgore, _amount, asg_col, asg_col, 0, -135, noone);
     }
-    if (_num != noone) _num.life = 55;   // stays up a bit longer than usual
+    if (_num != noone) { _num.life = _life; _num.x += _nudge; }
 };
 move_soul = function(_soul)
 {
