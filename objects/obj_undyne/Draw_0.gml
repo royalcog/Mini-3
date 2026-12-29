@@ -1,30 +1,57 @@
-// PLACEHOLDER fall: tips forward (toward Asgore) around her feet and lies on the floor, centred where she stood
-var _w = sprite_width;
-var _h = sprite_height;
-var _a = 90 * fall * fall;          // speeds up as she goes over
-var _s = dsin(_a);
-var _c = dcos(_a);
+light_strength = lerp(light_strength, light_target, 0.05);
+light_on = (light_strength > 0.01);
 
-// pivot: bottom-centre of the sprite, nudged so she ends up flat on the floor in the middle of her spot
-var _px = x + _w / 2 + (_h / 2) * _s + shake_x;
-var _py = y + _h - (_w / 2) * _s;
+if (exc_t > 0) exc_t--;
 
-// where the sprite's top-left origin ends up after rotating around that pivot
-var _dx = -_w / 2 * _c - _h * _s;
-var _dy =  _w / 2 * _s - _h * _c;
-
-draw_sprite_ext(sprite_index, image_index, _px + _dx, _py + _dy, image_xscale, image_yscale, _a, image_blend, image_alpha);
-
-// hit flash
-if (flash > 0)
+// getting hit: whoosh -> hit -> shake -> fall
+if (hit_t >= 0)
 {
-    gpu_set_fog(true, c_white, 0, 0);
-    draw_sprite_ext(sprite_index, image_index, _px + _dx, _py + _dy, image_xscale, image_yscale, _a, c_white, 1);
-    gpu_set_fog(false, c_white, 0, 0);
+    if (hit_t == 0)      audio_play_sound(snd_smallswing, 1, false);   // PLACEHOLDER whoosh
+    if (hit_t == hit_at) { audio_play_sound(snd_damagetaken, 1, false); flash = flash_len; pose = "down"; }
+
+    var _since = hit_t - hit_at;
+    shake_x = (_since >= 0 && _since < shake_len) ? choose(-3, 3) : 0;
+
+    if (_since >= shake_len) { fall_target = 1; hit_t = -1; }
+    else hit_t++;
 }
+if (flash > 0) flash--;
 
-// "!" just above her head (her sprite's origin is its top-left corner)
-if (exc_t > 0)
+fall = (fall < fall_target) ? min(fall + fall_speed, fall_target) : max(fall - fall_speed, fall_target);
+
+// poses
+if (pose != pose_prev) { pose_prev = pose; pose_t = 0; }
+
+if (walk_in && walk_back > 0)   // walking up to the bars
 {
-    draw_sprite_ext(spr_exc, 0, x + sprite_width / 2, y - 6 - sprite_get_height(spr_exc) * image_yscale, image_yscale, image_yscale, 0, c_white, 1);
+    walk_back    = max(walk_back - walk_speed, 0);
+    sprite_index = spr_undyne_dw_walk_down;
+    image_index  = (walk_back div 5) % 2;
+}
+else
+{
+    switch (pose)
+    {
+        case "grab":
+            sprite_index = spr_undyne_dw_grabbing;
+            image_index  = 0;
+        break;
+
+        case "yell":
+            sprite_index = spr_undyne_dw_grabbing;
+            image_index  = (pose_t < yell_len) ? 1 - (pose_t div 8) % 2 : 0;
+        break;
+
+        case "bang":
+            sprite_index = spr_undyne_dw_banging;
+            image_index  = (pose_t < bang_num * bang_gap && pose_t % bang_gap < 6) ? 1 : 0;
+            if (pose_t < bang_num * bang_gap && pose_t % bang_gap == 0) audio_play_sound(snd_locker, 1, false, 0.5);   // PLACEHOLDER clang
+        break;
+
+        default:
+            sprite_index = spr_undyne_dw_down;
+            image_index  = 0;
+        break;
+    }
+    pose_t++;
 }

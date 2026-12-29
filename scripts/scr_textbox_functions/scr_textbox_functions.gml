@@ -1298,6 +1298,12 @@ function scr_fountain_time()
     return (current_time - global.fountain_clock0) / 1000;
 }
 
+/// @desc Undyne changes pose on this line: "down", "grab", "yell" or "bang"
+function scr_undyne_pose(_pose, _delay = 0)
+{
+    scr_set_var_on_page_delayed(obj_undyne, "pose", _pose, _delay);
+}
+
 /// @param text
 /// @param [character]
 /// @param [index]

@@ -43,11 +43,10 @@ if (shield_alpha > 0)
 {
     var _ux = half + und.x;
     var _uy = half + und.y;
-    var _mx = _ux + shield_r;
     draw_set_alpha(shield_alpha);
     draw_set_colour(shield_flash > 0 ? c_red : shield_blue);
-    draw_line_width(_mx, _uy - shield_h, _mx, _uy + shield_h, 3);       // the bar
-    draw_line_width(_mx, _uy - shield_h, _ux + 7, _uy - 6, 3);          // the line back to her soul
+    draw_line_width(_ux + shield_r, _uy - shield_h, _ux + shield_r, _uy + shield_h, 3);     // the bar
+    draw_line_width(_ux + shield_r, _uy + shield_h, _ux + 17, _uy - 11, 3);                 // the short line folding back
     draw_set_colour(c_white);
     draw_set_alpha(1);
 }

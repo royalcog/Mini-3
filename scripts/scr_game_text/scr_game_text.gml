@@ -41,20 +41,24 @@ function scr_game_text(_text_id)
 			scr_text("* Undyne, is that you!?", "asgore", 19);
 			scr_text("* Yeah, it's me.", "undyne", 10);
 				scr_set_var_on_page_delayed(obj_undyne, "light_target", 1, 0);   // her light fades in
+				scr_set_var_on_page_delayed(obj_undyne, "walk_in", true, 0);     // she steps up to the bars
 			scr_text("* Where are we?|* Where did that... thing...", "asgore", 46);
 			scr_text("* We're in the Bunker, Asgore.", "undyne", 11);
 			scr_text("* Some PUNK kidnapped us and dragged us down here.", "undyne", 12);
+				scr_undyne_pose("yell");
 			scr_text("* ...", "asgore", 30);
 			scr_text("* So it was THEM that opened the fountain in my shop?", "asgore", 29);
 			scr_text("* I swear, when I get my hands on them, I'll", "asgore", 31);
 				scr_text_interrupt();
 			scr_text("* Don't get your hopes up, Asgore.", "undyne", 13);
+				scr_undyne_pose("down");
 			scr_text("* I've been here for a few days now.|* Or at least I think so.", "undyne", 14);
 			scr_text("* Kinda losing track of time down here.", "undyne", 15);
 			scr_text("* When were you taken?", "asgore", 26);
 			scr_text("* Toriel called me in.|* Someone slashed the tires on her car.", "undyne", 13);
 			scr_text("* So I walked into the house to check it out, and then I just...", "undyne", 10);
 			scr_text("* ...somehow ended up wherever THAT place was?", "undyne", 8);
+				scr_undyne_pose("grab");
 			scr_text("* Undyne... that was a Dark World.", "asgore", 29);
 			scr_text("* The thing I kept telling you about.", "asgore", 30);
 			scr_text("* ...oh.", "undyne", 13);
@@ -62,10 +66,12 @@ function scr_game_text(_text_id)
 			scr_text("* Guess you weren't really crazy after all, huh?", "undyne", 11);
 			scr_text("* ...", "asgore", 48);
 			scr_text("* Sorry, Asgore.", "undyne", 17);
+				scr_undyne_pose("down");
 			scr_text("* It's okay, Undyne, I just...", "asgore", 46);
 		break;
 		
 		case "self_4":
+			with (obj_undyne) stand();
 			scr_text("* Wait.", "asgore", 43);
 			scr_text("* ...?", "undyne", 13);
 			scr_text("* If you ended up in a Dark World...", "asgore", 44);
@@ -90,9 +96,11 @@ function scr_game_text(_text_id)
 			scr_text("* ...it's mostly bread.", "undyne", 16);
 			scr_text("* Oh dear.", "asgore", 19);
 			scr_text("* Point is, SOMEONE's here.|* I just never catch them.", "undyne", 10);
+				scr_undyne_pose("grab");
 		break;
 		
 		case "self_5":
+			with (obj_undyne) stand();
 			scr_text("* This must be why Flowery was so against me doing my research.", "asgore", 47);
 			scr_text("* Who's... Flowery?", "undyne", 17);
 			scr_text("* One of my... flowers.|* In my shop.", "asgore", 36);
@@ -101,15 +109,18 @@ function scr_game_text(_text_id)
 			scr_text("* ...he never stopped caring for me.", "asgore", 13);
 			scr_text("* I saw him badly wounded before I was taken back up into this world, but...", "asgore", 21);
 			scr_text("* Wait, the kidnapper brought you through town too?", "undyne", 8);
+				scr_undyne_pose("grab");
 			scr_text("* ...", "asgore", 43);
 			scr_text("* I guess so?", "asgore", 46);
 			scr_text("* Did you get a look at their face???", "undyne", 8);
+				scr_undyne_pose("yell");
 			scr_text("* I...", "asgore", 44);
 			scr_text("* It all happened so fast, but...", "asgore", 22);
 			scr_text("* Clearly it was someone strong enough to drag both you and me down here...", "asgore", 46);
 			scr_text("* You ever met anyone with that much strength?", "undyne", 10);
 			scr_text("* They could be an out-of-towner, Undyne.|* It is a possibility.", "asgore", 36);
 			scr_text("* Asgore, when's the last time someone from another town came to visit us?", "undyne", 12);
+				scr_undyne_pose("down");
 			scr_text("* Well, Susie came with her family from somewhere else...", "asgore", 32);
 			scr_text("* And I know Mr. Sans and his brother travelled to us as well...", "asgore", 32);
 			scr_text("* Asgore, it wasn't someone from town.", "undyne", 10);
@@ -131,7 +142,9 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_6":
+			with (obj_undyne) stand();
 			scr_text("* Who the HECK are you???", "undyne", 8);
+				scr_undyne_pose("yell");
 			scr_text("* No one truly important.|* To you, at least.", "friend");
 			scr_text("* But you can call me your friend.", "friend");
 			scr_text("* Were you the one that kidnapped us?", "undyne", 10);
@@ -144,6 +157,7 @@ function scr_game_text(_text_id)
 			scr_text("* It's all just a matter of", "friend");
 				scr_text_interrupt();
 			scr_text("* Why were we taken here?", "undyne", 10);
+				scr_undyne_pose("down");
 			scr_text("* And, more importantly, why us two specifically?", "undyne", 14);
 			scr_text("* Patience, Undyne, patience.", "friend");
 			scr_text("* I know how DETERMINED you are to escape from here.", "friend");
@@ -154,6 +168,7 @@ function scr_game_text(_text_id)
 			scr_text("* For now, just think of us as a group of friends trying to make the world a better place,", "friend");
 			scr_text("* through various acts of... \"generosity\".", "friend");
 			scr_text("* Generosity??? You guys kidnapped us!", "undyne", 8);
+				scr_undyne_pose("bang");
 			scr_text("* What the heck is your definition of generous???", "undyne", 18);
 			scr_text("* ...", "friend");
 			scr_text("* As to not bore you with the details, just understand this.", "friend");
@@ -161,6 +176,7 @@ function scr_game_text(_text_id)
 			scr_text("* And when everyone's here, we can all finally", "friend");
 				scr_text_interrupt();
 			scr_text("* Finally WHAT?", "undyne", 8);
+				scr_undyne_pose("yell");
 			scr_text("* In case you didn't know, punk, I'm a COP, so", "undyne", 11);
 				scr_text_interrupt();
 			scr_text("* Undyne!", "asgore", 41);
@@ -172,7 +188,7 @@ function scr_game_text(_text_id)
 		break;
 		
 		case "self_7":
-			with (obj_undyne) { hit_t = -1; shake_x = 0; fall = 1; fall_target = 1; light_target = 1; }
+			with (obj_undyne) { hit_t = -1; shake_x = 0; fall = 1; fall_target = 1; light_target = 1; stand(); }
 			if (!instance_exists(obj_bunker_box)) instance_create_depth(0, 0, -6000, obj_bunker_box);
 			scr_text("* Gh... what'd you do to me?", "undyne", 16);
 				scr_text_wait();
@@ -198,9 +214,9 @@ function scr_game_text(_text_id)
 			scr_text("* She's wondering if you hate her.|* Isn't that funny?", "friend");
 			scr_text("* You leave her OUT of this!!!", "undyne", 8);
 
-		scr_text("* Stop this! She has nothing to do with this!", "asgore", 41);
-			scr_text_wait();
-			scr_set_var_on_page_delayed(obj_bunker_box, "cue", "hand", 0);
+			scr_text("* Stop this! She has nothing to do with this!", "asgore", 41);
+				scr_text_wait();
+				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "hand", 0);
 			scr_text("* Oh, but she does!|* She got your old job!", "friend");
 			scr_text("* And everything that came with it.", "friend");
 			scr_text("* ...This place.", "asgore", 43);
@@ -230,10 +246,11 @@ function scr_game_text(_text_id)
 				scr_text_wait();
 				scr_set_var_on_page_delayed(obj_bunker_friend, "alpha_target", 0, 10);
 				scr_set_var_on_page_delayed(obj_undyne, "fall_target", 0, 50);
+				scr_undyne_pose("bang", 70);   // once she's back on her feet
 		break;
 
 		case "self_8":
-			with (obj_undyne) fall_target = 0;
+			with (obj_undyne) { fall_target = 0; stand(); }
 			with (obj_bunker_friend) alpha_target = 0;
 			scr_text("* ...", "undyne", 16);
 			scr_text("* What now?", "undyne", 13);
@@ -252,23 +269,29 @@ function scr_game_text(_text_id)
 			scr_text("* And you didn't laugh. You helped me up and started training me.", "undyne", 15);
 			scr_text("* That's where a lot of my perseverance comes from. My sense of justice...", "undyne", 9);
 			scr_text("* The cop I know would never back down from a challenge,", "undyne", 11);
+				scr_undyne_pose("grab");
 			scr_text("* even when the odds are stacked against him a hundred to one.", "undyne", 11);
 			scr_text("* ...", "asgore", 48);
 			scr_text("* But after all this time?", "asgore", 43);
 			scr_text("* I'm flattered, Undyne, but...", "asgore", 47);
 			scr_text("* I'm not sure if I still have it in me.", "asgore", 21);
 			scr_text("* Like HECK you don't!", "undyne", 8);
+				scr_undyne_pose("yell");
 			scr_text("* C'mon, Asgore. You're not as weak as you think you are.", "undyne", 9);
 			scr_text("* But they'll", "asgore", 41);
 				scr_text_interrupt();
 			scr_text("* Who cares if they're listening in???", "undyne", 8);
+				scr_undyne_pose("bang");
 			scr_text("* They got us good, but they won't get us again.", "undyne", 11);
+				scr_undyne_pose("grab");
 			scr_text("* And that's a cop's swear for you.", "undyne", 11);
 			scr_text("* Besides, I've got a phone call to return.", "undyne", 9);
+				scr_undyne_pose("down");
 			scr_text("* ...", "asgore", 13);
 			scr_text("* You're right.", "asgore", 27);
 			scr_text("* Let's figure this out.", "asgore", 26);
 			scr_text("* NGAHHH!!!|* Heck yeah!!!", "undyne", 8);
+				scr_undyne_pose("bang");
 				// once the box closes: the song fades out, so it's silent for Asgore's monologue
 				scr_custom_call_after_textbox_delayed(function() { scr_scene_song_stop(1500); }, 1);
 		break;

@@ -52,8 +52,8 @@ rebound_time = [18, 14, 10, 24];     // frames for the tail to bounce back off t
 break_shake  = 3.5;                  // how hard her soul shakes once the shield's broken
 blue_hit     = false;                // has the blue sweep hit her yet
 shield_r     = 30;                   // how far the bar sits from her soul
-shield_h     = 27;                   // half the bar's length
-shield_blue  = make_colour_rgb(60, 60, 255);
+shield_h     = 30;                   // half the bar's length
+shield_blue  = make_colour_rgb(64, 64, 255);
 tail_rest = 10;                      // where the tail swings from (low on the right)
 tail_stop = 10;                      // where it meets the shield
 shield_on = false; shield_alpha = 0; shield_flash = 0; shield_ang = 0;
@@ -84,7 +84,7 @@ hurt = function(_soul, _amount, _life = 55, _nudge = 0)
     if (_soul == und && instance_exists(obj_undyne))
     {
         obj_undyne.flash = obj_undyne.flash_len;
-        _num = scr_trigger_damage_popup(obj_undyne, _amount, und_col, und_col, 61, 30, noone);
+        _num = scr_trigger_damage_popup(obj_undyne, _amount, und_col, und_col, 0, -78, noone);
     }
     if (_soul == asg && instance_exists(obj_asgore))
     {
