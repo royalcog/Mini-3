@@ -35,9 +35,7 @@ shake = 0;
 und = { x:  26, y: -6, tx:  26, ty: -6, rate: 0.08,  size: 1,    tremble: 0, squash: 1, flash: 0 };
 asg = { x: -26, y:  6, tx: -26, ty:  6, rate: 0.025, size: 1.25, tremble: 0, squash: 1, flash: 0 };
 soul_alpha = 0;
-off_x = -10;        // where Asgore tries to stay, next to Undyne
-off_y = 20;
-follow = true;
+asg_side = 1;       // which way Asgore is sidestepping right now
 
 // the space the souls have left
 lim_l = -half; lim_r = half; lim_t = -half; lim_b = half;
@@ -53,8 +51,9 @@ swing_time   = [26, 20, 15, 13];     // frames for each swing: they get faster
 rebound_time = [18, 14, 10, 24];     // frames for the tail to bounce back off the shield
 break_shake  = 3.5;                  // how hard her soul shakes once the shield's broken
 blue_hit     = false;                // has the blue sweep hit her yet
-shield_r     = 20;                   // how far the shield sits from her soul
-shield_blue  = make_colour_rgb(0, 90, 255);
+shield_r     = 30;                   // how far the bar sits from her soul
+shield_h     = 27;                   // half the bar's length
+shield_blue  = make_colour_rgb(60, 60, 255);
 tail_rest = 10;                      // where the tail swings from (low on the right)
 tail_stop = 10;                      // where it meets the shield
 shield_on = false; shield_alpha = 0; shield_flash = 0; shield_ang = 0;
@@ -111,4 +110,10 @@ undyne_dart = function(_every, _range)
         und.tx = random_range(-half, half) * _range;
         und.ty = random_range(-half, half) * _range;
     }
+};
+
+// Asgore sidesteps: every few frames he switches direction
+asgore_sidestep = function(_every)
+{
+    if (t % _every == 1) asg_side = -asg_side;
 };

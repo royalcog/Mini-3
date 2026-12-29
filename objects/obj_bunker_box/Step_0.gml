@@ -20,10 +20,19 @@ switch (mode)
     case "idle":
         und.rate = 0.08;
         undyne_dart(45, 0.45);
+        // Asgore keeps to his own side, barely moving
+        asg.rate = 0.05;
+        asg.tx = -36 + 6 * dsin(t * 1.5);
+        asg.ty = 8 + 5 * dsin(t * 2.3);
     break;
 
     // ---------------- ATTACK 1: spears close in from both sides ----------------
     case "spears":
+        // Asgore sidesteps between the tips, staying in whatever room is left
+        asgore_sidestep(26);
+        asg.rate = 0.12;
+        asg.tx = (lim_l + lim_r) / 2 + asg_side * (lim_r - lim_l) * 0.28;
+        asg.ty = 20;
         if (stage == 0)   // they appear along both walls
         {
             if (t == 1) { audio_play_sound(snd_spear_appear, 1, false); spear_in = 0; spear_push = 0; }
@@ -45,7 +54,7 @@ switch (mode)
         else if (stage == 2)   // nowhere left
         {
             und.tx = random_range(-3, 3);
-			if (t >= 35) { spear_in = half + 2; hurt(und, dmg_spears_und); hurt(asg, dmg_spears_asg); next_stage(); }
+            if (t >= 35) { spear_in = half + 2; hurt(und, dmg_spears_und); hurt(asg, dmg_spears_asg); next_stage(); }
         }
         else if (stage == 3)
         {
@@ -62,22 +71,27 @@ switch (mode)
             hand_on   = true;
             hand_edge = -half - 40;
             hand_push = 0;
-            off_x = -21; off_y = 2;
             next_stage();
         }
         else if (stage == 1)   // coming down, Undyne rams it
         {
             hand_edge += hand_speed;
+            // Asgore ducks low and sidesteps, looking for a gap under the fist
+            asgore_sidestep(30);
+            asg.rate = 0.12;
+            asg.tx = -32 + asg_side * 20;
+            asg.ty = half;
             var _ram = t % 60;
-            und.tx = 12;
+            und.tx = 26;
             if (_ram >= 38 && _ram < 50) { und.ty = -half; und.rate = 0.25; }
-            else                         { und.ty = half * 0.7; und.rate = 0.08; }
+            else                         { und.ty = half * 0.5; und.rate = 0.08; }
             if (_ram == 46 && hand_edge > -half + 10) { hand_push = 16; shake = 5; audio_play_sound(snd_impact, 1, false); }
             if (hand_edge >= half - 17) next_stage();
         }
         else if (stage == 2)   // pinned to the floor
         {
-            und.ty = half; und.tx = 12 + random_range(-2, 2);
+            und.ty = half; und.tx = 26 + random_range(-2, 2);
+            asg.tx = -28; asg.ty = half;
             und.squash = lerp(und.squash, 0.7, 0.1);
             asg.squash = lerp(asg.squash, 0.7, 0.1);
             if (t >= 35)
@@ -101,7 +115,6 @@ switch (mode)
             {
                 hand_on = false;
                 und.squash = 1; asg.squash = 1;
-                off_x = -10; off_y = 20;
                 finish();
             }
         }
@@ -112,7 +125,8 @@ switch (mode)
     case "tail":
         if (stage == 0)   // winds up on the left, blue
         {
-            if (t == 1) { tail_on = true; tail_ang = 180; tail_col = c_aqua; follow = false; audio_play_sound(snd_smallswing, 1, false); }
+            if (t == 1) { tail_on = true; tail_ang = 180; tail_col = c_aqua; audio_play_sound(snd_smallswing, 1, false); }
+            asg.tx = asg.x; asg.ty = asg.y;   // Asgore dodges blue the right way: he holds still
             tail_ang = lerp(tail_ang, 155 + 3 * dsin(t * 12), 0.1);
             und.rate = 0.15;
             undyne_dart(14, 0.55);   // she won't hold still
@@ -135,6 +149,7 @@ switch (mode)
         {
             if (t == 20) { tail_col = c_orange; tail_ang = 0; audio_play_sound(snd_smallswing, 1, false); }
             if (t > 20)  tail_ang = lerp(tail_ang, tail_rest + 15 + 3 * dsin(t * 12), 0.15);
+            if (t >= 22) { asg.tx = -half; asg.ty = 6; asg.rate = 0.09; }   // Asgore backs away from it, right into the wall
             if (t >= 34) { und.tx = asg.x + 32; und.ty = asg.y - 4; und.rate = 0.25; }
             if (t == 48) { shield_on = true; audio_play_sound(snd_spear_appear, 1, false); }
             if (t >= 75)
@@ -147,10 +162,12 @@ switch (mode)
         }
         else if (stage == 3)   // swings into the shield...
         {
-            // the angle where the tail touches the bottom of the shield
+            // the angle where the tail touches the shield (whichever end it reaches first)
             var _bx = und.x + shield_r + 3;
-            var _by = und.y + 17;
-            tail_stop = point_direction(0, half + 34, _bx, _by) - radtodeg(9 / point_distance(0, half + 34, _bx, _by));
+            var _py = half + 34;
+			var _a1 = point_direction(0, _py, _bx, und.y - shield_h) - radtodeg(9 / point_distance(0, _py, _bx, und.y - shield_h));
+			var _a2 = point_direction(0, _py, _bx, und.y + shield_h) - radtodeg(9 / point_distance(0, _py, _bx, und.y + shield_h));
+            tail_stop = min(_a1, _a2);
             tail_ang  = lerp(tail_rest, tail_stop, power(min(t / swing_time[strike], 1), 2));
             if (t >= swing_time[strike])
             {
@@ -165,7 +182,7 @@ switch (mode)
                     audio_play_sound(snd_glassbreak, 1, false);
                     for (var i = 0; i < 9; i++)
                     {
-                        array_push(shards, { x: und.x + shield_r, y: und.y + random_range(-16, 16), vx: random_range(-1.5, 3.5), vy: random_range(-3.5, 1), a: 1 });
+                        array_push(shards, { x: und.x + shield_r, y: und.y + random_range(-shield_h, shield_h), vx: random_range(-1.5, 3.5), vy: random_range(-3.5, 1), a: 1 });
                     }
                 }
                 next_stage();
@@ -187,9 +204,8 @@ switch (mode)
                 }
             }
         }
-        else if (stage == 5)   // Asgore moves up to her while her soul keeps shaking, then the box closes
+        else if (stage == 5)   // her soul keeps shaking, then the box closes
         {
-            follow = true; off_x = -20; off_y = 3; asg.rate = 0.05;
             if (t > 85) soul_alpha = max(soul_alpha - 0.04, 0);
             if (soul_alpha <= 0) frame -= 0.5;
             if (frame <= 0) { busy = false; instance_destroy(); exit; }
@@ -202,13 +218,6 @@ lim_l = -half + spear_in;
 lim_r =  half - (spear_in - min(spear_push, spear_in));
 lim_t = hand_on ? max(-half, hand_edge - hand_push) : -half;
 lim_b =  half;
-
-if (follow)
-{
-    asg.tx = und.x + off_x;
-    asg.ty = und.y + off_y;
-}
-else { asg.tx = asg.x; asg.ty = asg.y; }
 
 move_soul(und);
 move_soul(asg);

@@ -41,14 +41,17 @@ for (var i = 0; i < 2; i++)
 // Undyne's shield: a straight blue bar that turns red when it's hit, like in Undertale
 if (shield_alpha > 0)
 {
-    var _mx = half + und.x + shield_r;
-    var _my = half + und.y;
+    var _ux = half + und.x;
+    var _uy = half + und.y;
+    var _mx = _ux + shield_r;
     draw_set_alpha(shield_alpha);
     draw_set_colour(shield_flash > 0 ? c_red : shield_blue);
-    draw_rectangle(_mx - 2, _my - 17, _mx + 2, _my + 17, false);
+    draw_line_width(_mx, _uy - shield_h, _mx, _uy + shield_h, 3);       // the bar
+    draw_line_width(_mx, _uy - shield_h, _ux + 7, _uy - 6, 3);          // the line back to her soul
     draw_set_colour(c_white);
     draw_set_alpha(1);
 }
+
 for (var i = 0; i < array_length(shards); i++)
 {
     var _c = shards[i];

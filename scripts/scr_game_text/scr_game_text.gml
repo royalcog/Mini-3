@@ -133,13 +133,12 @@ function scr_game_text(_text_id)
 		case "self_6":
 			scr_text("* Who the HECK are you???", "undyne", 8);
 			scr_text("* No one truly important.|* To you, at least.", "friend");
-			scr_text("* But you can call me your friend.|* Everyone does!", "friend");
+			scr_text("* But you can call me your friend.", "friend");
 			scr_text("* Were you the one that kidnapped us?", "undyne", 10);
 			scr_text("* Me? No no no, I do not partake in such levels of violence, friend.", "friend");
 			scr_text("* ...usually.", "friend");
 			scr_text("* But don't you just love it down here?", "friend");
-			scr_text("* A place where you can be as free as you wish!", "friend");
-			scr_text("* Within your bars, of course.", "friend");
+			scr_text("* A place where you can be as free as you wish!|* Within your bars, of course.", "friend");
 			scr_text("* That is not freedom, then.", "asgore", 25);
 			scr_text("* Ah, but you're not seeing the bigger picture, Asgore!", "friend");
 			scr_text("* It's all just a matter of", "friend");
@@ -154,7 +153,7 @@ function scr_game_text(_text_id)
 			scr_text("* That is not for you to know, Asgore. That is for you to discover over time.", "friend");
 			scr_text("* For now, just think of us as a group of friends trying to make the world a better place,", "friend");
 			scr_text("* through various acts of... \"generosity\".", "friend");
-			scr_text("* Generosity??? You kidnapped us!", "undyne", 8);
+			scr_text("* Generosity??? You guys kidnapped us!", "undyne", 8);
 			scr_text("* What the heck is your definition of generous???", "undyne", 18);
 			scr_text("* ...", "friend");
 			scr_text("* As to not bore you with the details, just understand this.", "friend");
@@ -181,20 +180,20 @@ function scr_game_text(_text_id)
 			scr_text("* Why do I feel so light...?", "undyne", 13);
 			scr_text("* Don't you two recognize this place?", "friend");
 			scr_text("* You've both looked after it so nicely!", "friend");
-			scr_text("* ...Undyne. Be on your guard.", "asgore", 43);
+			scr_text("* ...Undyne.|* Be on your guard.", "asgore", 43);
 			scr_text("* You know what happens when the CHIEF OF POLICE goes missing!?", "undyne", 8);
 			scr_text("* The whole town turns upside down!", "undyne", 11);
-			scr_text("* Does it? How exciting!", "friend");
+			scr_text("* Does it?|* How exciting!", "friend");
 
-			scr_text("* Gah...! Those are MY spears!!!", "undyne", 8);
+			scr_text("* Gah...!|* Those are MY spears!!!", "undyne", 8);
 				scr_text_wait();
 				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "spears", 0);
-			scr_text("* I was just up there.|* Everyone was at the Festival!", "friend");
+			scr_text("* I was just up there.|* It was very busy, what with the Festival and all.", "friend");
 			scr_text("* ...They had it without me?", "undyne", 13);
 			scr_text("* Someone else ran your strength tester.|* Everyone finally got a turn!", "friend");
 			scr_text("* So nobody even noticed I was gone...?", "undyne", 17);
-			scr_text("* Oh, somebody did! She's been calling you!", "friend");
-			scr_text("* That teacher you invited to church!", "friend");
+			scr_text("* Oh, somebody did!|* That teacher you invited to church!", "friend");
+			scr_text("* She's been calling you many, many times.", "friend");
 			scr_text("* ...Crap.", "undyne", 17);
 			scr_text("* She's wondering if you hate her.|* Isn't that funny?", "friend");
 			scr_text("* You leave her OUT of this!!!", "undyne", 8);
