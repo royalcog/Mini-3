@@ -135,7 +135,7 @@ function scr_game_text(_text_id)
 			scr_text("* The one brave soul who really tested my patience...", "asgore", 34);
 			scr_text("* And yet...", "asgore", 48);
 			scr_text("* ...he never stopped caring for me.", "asgore", 13);
-			scr_text("* I saw him badly wounded before I was taken back up into this world, but...", "asgore", 21);
+			scr_text("* I saw him badly wounded before I was taken back up outside the shop, but...", "asgore", 21);
 			scr_text("* Wait, the kidnapper brought you through town too?", "undyne", 8);
 				scr_undyne_pose("grab");
 			scr_text("* ...", "asgore", 43);
@@ -155,7 +155,7 @@ function scr_game_text(_text_id)
 				scr_undyne_pose("left");
 			scr_text("* Well, Susie came with her family from somewhere else...", "asgore", 32);
 			scr_text("* And I know Mr. Sans and his brother travelled to us as well...", "asgore", 32);
-			scr_text("* Asgore, it wasn't someone from town.", "undyne", 10);
+			scr_text("* It couldn't have been someone from town, though.", "undyne", 10);
 			scr_text("* I'm a cop.|* I know EVERYONE here.", "undyne", 11);
 			scr_text("* What if it was... someone hurt? Damaged?", "asgore", 43);
 			scr_text("* Someone hidden enough to blend in with the night?", "asgore", 46);

@@ -2,7 +2,7 @@
 if (instance_number(obj_case_skip) > 1) { instance_destroy(); exit; }
 
 skip_fps   = 2000;     // speed while fast-forwarding
-vsync_on   = true;     // match your Game Options > "Use synchronization to avoid tearing"
+vsync_on   = false;    // match your Game Options > "Use synchronization to avoid tearing"
 settle     = 0;        // frames the "ready to stop" check has held
 
 // read the target written just before the restart (a file survives game_restart, globals may not)
