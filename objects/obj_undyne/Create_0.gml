@@ -32,6 +32,7 @@ hit_t       = -1;
 hit_at      = 14;    // frames from the whoosh to the hit
 flash_len   = 6;     // frames she flashes white
 shake_len   = 12;    // frames she shakes after the hit
+hurt_len    = 40;    // frames she stays in the hurt sprite before landing on her knees
 flash       = 0;
 shake_x     = 0;
 

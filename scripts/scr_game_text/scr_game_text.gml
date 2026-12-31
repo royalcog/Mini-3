@@ -228,7 +228,7 @@ function scr_game_text(_text_id)
 		
 		case "self_7":
 			with (obj_asgore) pose = "mad";
-			with (obj_undyne) { hit_t = -1; shake_x = 0; fall = 1; fall_target = 1; light_target = 1; stand(); }
+			with (obj_undyne) { hit_t = -1; shake_x = 0; light_target = 1; stand(); pose = "kneel"; }
 			if (!instance_exists(obj_bunker_box)) instance_create_depth(0, 0, -6000, obj_bunker_box);
 			scr_text("* Gh... what'd you do to me?", "undyne", 16);
 				scr_text_wait();
@@ -287,11 +287,10 @@ function scr_game_text(_text_id)
 			scr_text("* Now, I will be taking my leave.", "friend");
 			scr_text("* Salutations, my friends!", "friend");
 			scr_text("* HEY! COME BACK HERE, PUNK!", "undyne", 8);
-				// box hides: Friend fades away, then Undyne jumps back up. Z brings this line in.
+				// box hides: Friend fades away, then Undyne jumps up and slams the bars. Z brings this line in.
 				scr_text_wait();
 				scr_set_var_on_page_delayed(obj_bunker_friend, "alpha_target", 0, 10);
-				scr_set_var_on_page_delayed(obj_undyne, "fall_target", 0, 50);
-				scr_undyne_pose("bang", 70);   // once she's back on her feet
+				scr_undyne_pose("bang", 60);
 		break;
 
 		case "self_8":
