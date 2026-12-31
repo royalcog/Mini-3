@@ -1706,6 +1706,7 @@
     {"id":{"name":"spr_undyne_dw_down","path":"sprites/spr_undyne_dw_down/spr_undyne_dw_down.yy",},},
     {"id":{"name":"spr_undyne_dw_grabbing","path":"sprites/spr_undyne_dw_grabbing/spr_undyne_dw_grabbing.yy",},},
     {"id":{"name":"spr_undyne_dw_hurt","path":"sprites/spr_undyne_dw_hurt/spr_undyne_dw_hurt.yy",},},
+    {"id":{"name":"spr_undyne_dw_kneel_eyes_closed","path":"sprites/spr_undyne_dw_kneel_eyes_closed/spr_undyne_dw_kneel_eyes_closed.yy",},},
     {"id":{"name":"spr_undyne_dw_kneel","path":"sprites/spr_undyne_dw_kneel/spr_undyne_dw_kneel.yy",},},
     {"id":{"name":"spr_undyne_dw_left","path":"sprites/spr_undyne_dw_left/spr_undyne_dw_left.yy",},},
     {"id":{"name":"spr_undyne_dw_spear_point_no_hat","path":"sprites/spr_undyne_dw_spear_point_no_hat/spr_undyne_dw_spear_point_no_hat.yy",},},

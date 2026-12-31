@@ -272,6 +272,7 @@ function scr_game_text(_text_id)
 
 			scr_text("* Undyne...!", "asgore", 41);
 				scr_asgore_pose("shock");
+				scr_undyne_pose("shock");
 				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "tail", 0);
 				scr_text_wait();
 			scr_text("* Please.|* You don't need to hurt us.", "asgore", 45);
@@ -295,7 +296,7 @@ function scr_game_text(_text_id)
 
 		case "self_8":
 			with (obj_asgore) pose = "kneel_down_left";
-			with (obj_undyne) { fall_target = 0; stand(); }
+			with (obj_undyne) { stand(); pose = "kneel"; }
 			with (obj_bunker_friend) alpha_target = 0;
 			scr_text("* ...", "undyne", 16);
 			scr_text("* What now?", "undyne", 13);
@@ -307,6 +308,7 @@ function scr_game_text(_text_id)
 				scr_asgore_pose("kneel_down_left");
 			scr_text("* ...", "undyne", 12);
 			scr_text("* That doesn't sound like the cop I know.", "undyne", 10);
+				scr_undyne_pose("down");
 			scr_text("* Undyne, I haven't been in that position in", "asgore", 44);
 				scr_asgore_pose("kneel_left");
 				scr_text_interrupt();

@@ -209,6 +209,7 @@ switch (mode)
             if (t > 85) soul_alpha = max(soul_alpha - 0.04, 0);
             if (soul_alpha <= 0) frame -= 0.5;
             if (frame <= 0) { busy = false; instance_destroy(); exit; }
+			scr_undyne_pose("kneel2");
         }
     break;
 }
