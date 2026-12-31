@@ -272,7 +272,6 @@ function scr_game_text(_text_id)
 
 			scr_text("* Undyne...!", "asgore", 41);
 				scr_asgore_pose("shock");
-				scr_undyne_pose("shock");
 				scr_set_var_on_page_delayed(obj_bunker_box, "cue", "tail", 0);
 				scr_text_wait();
 			scr_text("* Please.|* You don't need to hurt us.", "asgore", 45);
